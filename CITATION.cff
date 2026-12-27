@@ -1,7 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Finite orbits and the arithmetic of angles"
-type: article
+title: "Finite orbits and the arithmetic of angles — verification scripts"
+type: software
+version: "4"
 authors:
   - family-names: Perry
     given-names: Nicholas
@@ -18,3 +19,16 @@ keywords:
   - Gutkin billiards
   - Klein-Gordon lattice
   - homogeneous polytopes
+  - Galois conjugation
+  - field traces
+preferred-citation:
+  type: article
+  title: "Finite orbits and the arithmetic of angles"
+  authors:
+    - family-names: Perry
+      given-names: Nicholas
+      orcid: "https://orcid.org/0009-0006-4412-4445"
+      affiliation: "Independent researcher, Council Bluffs, Iowa"
+  year: 2026
+  doi: 10.5281/zenodo.25676835
+  url: "https://doi.org/10.5281/zenodo.25676835"

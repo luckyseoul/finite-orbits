@@ -60,7 +60,18 @@ PASS projected ranks and vanishing quadric 16 104 1820
 PASS Gutkin 8001 pairs through index 128, certificates by prime {257: 7981, 263: 20}
 PASS Klein-Gordon periods 1 through 600, binary splits 85617
 
+[check_galois.py]
+Ten real roots in the disjoint open intervals (j-1/2, j+1/2).
+mod 5: squarefree, degrees (10,)
+mod 31: squarefree, degrees (1, 9)
+mod 23: squarefree, degrees (2, 3, 5)
+disc(f) = 10185136712463031282972236555155217838668531857, residue mod 89^2 = 267
+PASS trace average on 210 projected vertices, kappa = 113
+PASS all 35 cyclic triples, each basis has rank 35 modulo 101
+PASS 43,890 distinct directed edges and denominator tests at 2 and 3
+PASS unique recovery from 21,945 unordered pairs by reduction at 5
+
 [check_gutkin_1000.cpp]
 PASS Gutkin indices 2 through 1000, 498501 pairs certified modulo 2147483647
 
-PASS all 8 selected programs.
+PASS all 9 selected programs.

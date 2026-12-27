@@ -7,7 +7,7 @@ import sys
 import tempfile
 
 CHECKS = ("check_kites", "check_gutkin", "check_kg", "check_polytopes",
-          "check_links", "check_factors", "stress_checks")
+          "check_links", "check_factors", "stress_checks", "check_galois")
 
 
 def main():

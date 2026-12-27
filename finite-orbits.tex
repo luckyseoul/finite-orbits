@@ -24,7 +24,7 @@ pdfauthor={Nicholas Perry},pdfsubject={Cyclic kites, Gutkin billiards, Klein-Gor
 \linespread{0.985}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\textcolor{navy}{\textbf{Finite orbits}\quad The arithmetic of angles}}
-\fancyhead[R]{\small\sffamily\textcolor{slate}{Research draft\quad 27 December 2026}}
+\fancyhead[R]{\small\sffamily\textcolor{slate}{Revision 4\quad 27 December 2026}}
 \fancyfoot[L]{\small\sffamily\textcolor{slate}{Nicholas Perry}}
 \fancyfoot[R]{\small\sffamily\textcolor{navy}{\thepage}}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height 0.4pt\hfill}}
@@ -74,15 +74,15 @@ pdfauthor={Nicholas Perry},pdfsubject={Cyclic kites, Gutkin billiards, Klein-Gor
 
 {\raggedright\color{navy}\sffamily\bfseries\fontsize{24}{28}\selectfont Finite orbits and the arithmetic of angles\par}
 \vspace{0.3em}
-{\raggedright\color{slate}\sffamily\large Cyclic kites, Gutkin billiards, Klein--Gordon resonances and homogeneous polytopes\par}
+{\raggedright\color{slate}\sffamily\large Galois actions on kites, billiard angles, lattice frequencies and polytopes\par}
 \vspace{0.6em}
 Nicholas Perry\qquad\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006-4412-4445}\hfill Independent researcher, Council Bluffs, Iowa\par
 {\small\color{slate}Archive \href{https://doi.org/10.5281/zenodo.25676835}{doi:10.5281/zenodo.25676835} (all versions)\quad$\cdot$\quad Code \href{https://github.com/luckyseoul/finite-orbits}{github.com/luckyseoul/finite-orbits}\par}
 \vspace{0.4em}
 
-\lab{Prior work.}This paper completes and connects earlier work. The kite criterion extends Leader, Russell and Walters~\cite{LRW} and Eberhard~\cite{E}, and the radius-one host adapts Speyer's construction~\cite{Speyer}. The billiard classification is due to Gutkin~\cite{G} conditionally and to Xie~\cite{Xie}, who proved it first; Section~\ref{sec:gutkin} gives a different direct proof and claims no priority. The lattice theorem answers a question of Christov~\cite{Christov}, and the polytopes answer Question~2 of Berestovski\u{\i} and Nikonorov~\cite{BN}.
+\lab{Prior work.}This paper completes and connects earlier work. The kite criterion extends Leader, Russell and Walters~\cite{LRW} and Eberhard~\cite{E}, and the radius-one host adapts Speyer's construction~\cite{Speyer}. The billiard classification is due to Gutkin~\cite{G} conditionally and to Xie~\cite{Xie}, who gave an earlier proof. Section~\ref{sec:gutkin} gives a different direct proof and claims no priority. The lattice theorem answers a question of Christov~\cite{Christov}, and the polytopes answer Question~2 of Berestovski\u{\i} and Nikonorov~\cite{BN}.
 
-\lab{Abstract.}We characterize the cyclic kites that embed in a finite transitive set. If a host exists, every radius above the kite's circumradius is possible. For algebraic parameters with all conjugates in $(-1,1)$, equality of radii selects exactly the angles of interior modes of a periodic Klein--Gordon chain. We determine all rational relations among its distinct frequencies at unit mass. We recover the unique harmonic of an acute Gutkin angle by a direct proof. The corresponding kite requires a larger radius. We also construct homogeneous polytopes with no four coplanar vertices. Their vertices lie on a nonspherical centered ellipsoid although every vertex-transitive subgroup acts irreducibly.
+\lab{Abstract.}We realize a family of homogeneous polytopes as conjugates of an algebraic integer in the trace metric. A difference of two vertex numbers, multiplied by a marked chord frequency, determines the angle and both vertices. For any prescribed finite list of parameters with all conjugates in $(-1,1)$, together with all interior periodic modes, this product is a difference of conjugate algebraic integers exactly when the cyclic kite admits a radius-one transitive host. We give its exact denominator for Gutkin angles. Galois averaging reduces all rational relations between the weighted lattice edges to vector identities. We also classify which cyclic kites admit finite transitive hosts and determine the rational relations of the periodic Klein--Gordon chain at unit mass.
 
 \section{One chord, two arithmetic tests}\label{sec:intro}
 \markboth{Introduction}{}
@@ -149,10 +149,61 @@ For a Gutkin angle apply Theorem~\ref{th:shape} and Lemma~\ref{lem:arch}. Each c
 Conversely take $c\ne0$. For each prime $p\mid A$, Lemma~\ref{lem:local} gives a $p$-adic image $y$ of $z$ with $v_p(y)=-v_p(A)$. Since $y$ is the only term of negative valuation in $3-y-y^{-1}$, integrality of $c^2 f(a)^2$ forces $2v_p(c)\ge v_p(A)$. This proves \eqref{eq:den}, including the immediate case $c=0$. Every lattice frequency is integral by \eqref{eq:omega}, which gives the final assertion.
 \end{proof}
 
-\subsection{From a possible host to a prescribed orbit}
-Theorem~\ref{th:joint} asks for the existence of a host. Proposition~\ref{prop:inf} determines all possible host radii. Prescribing the host changes the problem. In Theorem~\ref{th:poly} we construct finite transitive orbits on which every pair spans an exposed edge. No four distinct points are coplanar, so no such orbit can contain even the square $K_0$. Yet every orbit in the family lies on a nonspherical centered ellipsoid, despite the irreducibility of every transitive subgroup. This answers Question~2 of Berestovski\u{\i} and Nikonorov \cite{BN}.
+\subsection{Recovering an angle and two vertices from one number}
+The chord test extends to a polytope with no four coplanar vertices. We represent each vertex by a real algebraic integer and read the geometry from its images. For a totally real Galois extension $L/\Q$ write
+\[
+  \iota_L(b)=(\sigma b)_{\sigma\in\Gal(L/\Q)}.
+\]
+The Euclidean inner product of the images of $b,b'$ is $\operatorname{Tr}_{L/\Q}(bb')$. Acting on $b$ by a Galois automorphism permutes these coordinates. We call the set of vectors obtained from the conjugates of one number its \emph{trace orbit}.
 
-The proofs use the symmetries of a proposed identity. In \S\ref{sec:kite}, the coefficients of an affine relation can be transported while the coordinate permutations stay fixed. In \S\ref{sec:gutkin}, two candidate indices must agree at the same exceptional conjugate. In \S\ref{sec:kg}, every allowed sign change preserves a minimal rational dependence. The last argument, in \S\ref{sec:poly}, uses permutations alone. It recovers intersection sizes from inner products and distinguishes irreducibility of the action from uniqueness of a centered quadric. Section~\ref{sec:checks} describes the exact checks. The four proofs can be read independently.
+Fix $n=p+3$ for a prime $p\ge7$. Section~\ref{sec:poly} constructs a homogeneous polytope $P_n$ of dimension $n(n-3)/2$ with vertices $v_S$ indexed by four-sets $S\subset\{1,\ldots,n\}$. Its vertices lie on a nonspherical centered ellipsoid although every transitive subgroup acts irreducibly. Let $\mathcal P=\{\cos(2\pi k/N):0<k<N/2,\ N\ge3\}$ with integer indices, and let $\omega$ range over the distinct positive lattice frequencies of \emph{all} periods, including $1$ and $\sqrt5$.
+
+\begin{theorem}[Weighted differences of conjugates]\label{th:weighted}
+For every such $n$ and every finite set $D\subset\ka$ there is a totally real finite Galois extension $L/\Q$ and a family of $\binom n4$ distinct conjugate algebraic integers $\beta_S$ in $L$ with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The vectors $\iota_L(\beta_S)$ form a copy of the vertex set of $P_n$ up to similarity. Write $d_{ST}=\beta_S-\beta_T$ for $S\ne T$. For $a\in D\cup\mathcal P$, the single value
+\[
+                   X=f(a)d_{ST}
+\]
+determines $a$ and the ordered pair $(S,T)$ within this fixed family.
+\item For the same $a,S,T$ and $X$, the following conditions are equivalent.
+\[
+\begin{aligned}
+ K_a\text{ has a radius-one host}
+ &\quad\Longleftrightarrow\quad X\text{ is a difference of conjugate algebraic integers}\\
+ &\quad\Longleftrightarrow\quad X\text{ is an algebraic integer}\\
+ &\quad\Longleftrightarrow\quad
+ X\in\sum_{\omega,\,U\ne V}\Z\,\omega d_{UV}.
+\end{aligned}
+\]
+If $a=\cos(2\delta)$ for a Gutkin angle with $a\in D$, $X$ determines its unique harmonic. In this case $mX$ is integral exactly when $A\mid m^2$ for $m\in\Z$, with $A$ from \eqref{eq:den}.
+\item For any finitely supported rational coefficients $c_{\omega ST}$ put $w_\omega=\sum_{S\ne T}c_{\omega ST}(v_S-v_T)$. Then
+\[
+ \sum_{\omega,S\ne T} c_{\omega ST}\,\omega d_{ST}=0
+ \quad\Longleftrightarrow\quad
+ w_1+2w_2=0\ \text{ and }\ w_\omega=0\quad(\omega\notin\{1,2\}).
+\]
+\end{enumerate}
+\end{theorem}
+The group in \textup{(ii)} consists of finite integer combinations. The construction in \S\ref{sec:transfer} chooses the field after the finite set is specified. One choice then works for every period. Corollary~\ref{cor:read} recovers the ordered pair from $X$ in the fixed model without a list of candidate angles or periods.
+
+For example, take both angles of Figure~\ref{fig:two} and $n=10$. With the same 210 conjugates, $2d_{ST}$ is integral whereas $\sqrt{13/3}\,d_{ST}$ has least positive integral multiplier three for \emph{every} ordered edge. The second scalar identifies the fourth harmonic. Section~\ref{sec:worked} gives an explicit degree-ten polynomial for this example.
+
+\subsection{What conjugation preserves}\label{sec:principle}
+In the adjacency-gap problem \cite{Perry}, under a separation hypothesis the conjugates of a gap detect intersections of translated pairs of squares. We keep the principle of testing a relation in every embedding. The outlier hypotheses need not hold. The tests use a real inequality, a valuation, a sign or a trace. Sections~\ref{sec:kite}--\ref{sec:poly} establish the four inputs independently. Section~\ref{sec:transfer} combines them in a single reconstruction problem.
+
+\begin{lemma}[Transport of relations]\label{lem:transport}
+Let $K/k$ be finite Galois in characteristic zero. For $b=(b_1,\ldots,b_r)\in K^r$ write $C(b)_{\sigma j}=\sigma b_j$ for $\sigma\in\Gal(K/k)$. Then
+\[
+ \ker_K C(b) = K\otimes_k\{c\in k^r:\textstyle\sum_j c_j b_j=0\}.
+\]
+More generally, a consistent affine linear system over a field has a solution over that field whenever it has one over an extension. Applying an embedding transports both the coefficients and this solution, including any normalization imposed by a linear equation.
+\end{lemma}
+\begin{proof}
+Write the $b_j$ in a $k$-basis of $K$. The matrix $C(b)$ is the product of the matrix of embeddings of that basis and the coordinate matrix. The first factor is invertible by separability, as is seen on a power basis by the Vandermonde determinant. Row reduction of the second proves the claim. The same elimination proves the affine assertion.
+\end{proof}
+
+The base field is part of the test. Over $\Q$ a real image can obstruct a kite relation (\S\ref{sec:perm}) and one $p$-adic image can isolate a billiard term (\S\ref{sec:gutkin}). Over a cyclotomic field the rows are sign changes (\S\ref{sec:kg}). For the polytope we fix all the angle coefficients in a proposed equality and move only the roots defining the vertices. The resulting matrix has an explicit left inverse on the vertex space. This last step is the reason a scalar equality in Theorem~\ref{th:weighted} carries vector information.
 
 \Needspace{10\baselineskip}
 \section{Transitive embeddings of cyclic kites}\label{sec:kite}
@@ -200,7 +251,7 @@ Equality of the four norms gives $c\perp h$ and $\|k\|^2=(1-a^2)\|h\|^2$. Since 
 \end{proof}
 
 \subsubsection{Transporting the affine relation}
-Fix permutations that give $l,u,d$ from $r$. Equation~\eqref{eq:aff} is linear in $r$ over $\Q(a)$. We can normalize one nonzero entry of $r-l$ to one. The resulting system has a solution over $\Q(a)$ by Gaussian elimination, since it has a real solution. Any embedding $\Q(a)\to\R$ taking $a$ to $b$ now gives a solution by the same permutations, still with $r\ne l$.
+Fix permutations that give $l,u,d$ from $r$. Equation~\eqref{eq:aff} is linear in $r$ over $\Q(a)$. We can normalize one nonzero entry of $r-l$ to one. The resulting system has a solution over $\Q(a)$ by Lemma~\ref{lem:transport}, since it has a real solution. Any embedding $\Q(a)\to\R$ taking $a$ to $b$ now gives a solution by the same permutations, still with $r\ne l$.
 
 If $b>1$, the transported equation reads
 \[
@@ -485,6 +536,20 @@ yy(\t)=hh(\t)*sin(\t)+dh(\t)*cos(\t);}]
 \end{figure}
 
 \Needspace{10\baselineskip}
+\subsection{Independence within a billiard orbit}\label{sec:gutorbit}
+One exceptional root also distinguishes the chord values.
+
+\begin{proposition}\label{prop:gutind}
+For a single Gutkin parameter $a=\cos(2\delta)$ let $a_1,\ldots,a_s$ be its distinct conjugates. The positive numbers $f(a_i)$ are linearly independent over $\Q$.
+\end{proposition}
+\begin{proof}
+Take $z=e^{2i\delta}$, and a prime $\ell\mid A$ as in Lemma~\ref{lem:local}. Fix an embedding into $\overline\Q_\ell$ of a common normal closure of $z$ and the $f(a_i)$. Complex conjugation pairs the roots conjugate to $z$ by inversion. They occur in pairs with equal half-sum $a_i$, one pair per $i$, since the pair is determined by $X^2-2a_i X+1$.
+
+Exactly one pair contains the root of negative valuation. Its inverse has positive valuation and all other roots are units. Thus exactly one of the $f(a_i)$ has negative valuation, namely $-v_\ell(A)/2$, by squaring and using $3-z-z^{-1}$. All others have nonnegative valuation. In a nonzero rational relation choose a nonzero coefficient of least valuation. Transport the relation by a Galois automorphism sending its parameter to the exceptional one. Signs may change, but the selected term has strictly least valuation, impossible in a zero sum.
+\end{proof}
+This conclusion concerns one conjugacy orbit and requires no irreducibility of the reduced polynomial.
+
+\Needspace{10\baselineskip}
 \section{Rational relations in the periodic Klein--Gordon chain}\label{sec:kg}
 \markboth{Lattice frequencies}{}
 We now turn to the parameters in Theorem~\ref{th:joint}\textup{(iv)}. Here the angle is a rational multiple of $\pi$ and the chord in \eqref{eq:chord} gives a linear mode frequency. The periodic equation $\ddot q_j=q_{j-1}-3q_j+q_{j+1}$, with $j$ taken modulo $N$, is the linearization at zero of the discrete Klein--Gordon chain with unit on-site and nearest-neighbour coefficients. Its Fourier modes have positive frequencies
@@ -548,7 +613,7 @@ where $\zeta_j=\exp(2\pi i/j)$. The choice of $n$ will control the primes that c
 For all $u,w\in S$, the product $A(u)A(w)$ is a square in $K$.
 \end{lemma}
 \begin{proof}
-The field $L=K(x(u):u\in S)$ is a splitting field over $K$. Each $\sigma\in\Gal(L/K)$ changes some of the signs of the frequencies. Subtracting the transformed relation from the original gives a relation on just the entries whose signs changed. By minimality either all signs change or none do. Thus every $x(u)x(w)$ is fixed and belongs to $K$.
+The field $L=K(x(u):u\in S)$ is a splitting field over $K$. The rational relation annihilates every row of the matrix in Lemma~\ref{lem:transport} over this base field. Each $\sigma\in\Gal(L/K)$ changes some of the signs of the frequencies. Subtracting the transformed relation from the original gives a relation on just the entries whose signs changed. By minimality either all signs change or none do. Thus every $x(u)x(w)$ is fixed and belongs to $K$.
 \end{proof}
 
 \paragraph{Cyclotomic conventions.}
@@ -717,7 +782,7 @@ Indeed, each generator is an algebraic integer, so membership implies integralit
 
 Both restrictions in this test matter. Replacing integer coefficients by rational coefficients would admit $a=3/8$, since $f(a)=3/2$ but $2a=3/4$. Dropping the requirement $a\in\ka$ would lose the cubic kite of \S\ref{sec:checks}. For that example $2a$ is the real root of $X^3+X-1$, whose other two roots have modulus $1/\sqrt{2a}<2$ since $2a>1/2$. Thus the kite has a unit-radius host by Theorem~\ref{th:kite}. But $f(a)^2$ has nonreal conjugates, whereas every element of $\mathcal L$ is totally real, since all conjugates of every radicand in \eqref{eq:omega} are positive.
 
-\clearpage
+\Needspace{18\baselineskip}
 \section{Transitive polytopes and centered quadrics}\label{sec:poly}
 \markboth{Homogeneous polytopes}{}
 The preceding constructions allowed the choice of a transitive host. We now prescribe a family of orbits in which all kites are excluded by convexity. A full-dimensional Euclidean polytope is \emph{homogeneous} if its isometry group acts transitively on its vertices. Their barycenter is fixed by every isometry and is the center of the circumsphere. The polytope is \emph{almost perfect} if the only quadric through its vertices symmetric about this center is the circumsphere.
@@ -737,7 +802,7 @@ The matrix $MM^{\mathsf T}=(n-2)I+J$, with $J$ the all-ones matrix, is invertibl
 \begin{theorem}\label{th:poly}
 The polytope $P_n$ is full-dimensional in $W$ and homogeneous, with $\binom n4$ vertices. Every pair of vertices spans an exposed edge, so no four distinct vertices are coplanar. Every vertex-transitive subgroup of its isometry group acts irreducibly on $W$, yet $P_n$ fails to be almost perfect.
 \end{theorem}
-The argument compares two actions of the same finite group. Inner products recover an intersection relation on the four-sets. The resulting constraints on subgroups determine the orbits on ordered pairs of two-sets. This use of orbit structure requires no field automorphisms.
+We first establish the geometry needed to distinguish the directions of the edges. We then realize this very configuration in a number field in \S\ref{sec:transfer}. There, the orbit of each scalar difference recovers the edge vector by Galois averaging.
 
 For $p=7$ the dimension is $35$, so the space of quadratic forms has dimension $630$. Evaluation at $210$ vertices must have a nonzero kernel. Section~\ref{sec:quadric} gives one explicit form in the kernel for every member of the family.
 
@@ -754,11 +819,21 @@ give
 \end{equation}
 The successive differences $g(t+1)-g(t)=t-9/(n-2)$ increase strictly. Since $g(4)-g(0)=6-36/(n-2)>0$, the unique maximum occurs at $4$. Hence all $v_S$ are distinct and exposed by their own inner products. They have the same positive squared norm $g(4)$ and average zero, since $\sum_S c_S$ is a constant vector in the image of $M^{\mathsf T}$.
 
-To see that they span $W$, suppose $w\in W$ is perpendicular to every $v_S$. Then $\sum_{\{i,j\}\subset S}w_{ij}=0$ for each $S$. Comparing two four-sets with a common triple $T$ gives
+We exhibit a basis among these vertices. Relabel $\Omega$ as $\{\alpha,\beta,\gamma\}\sqcup\mathbf F_p$. For \emph{any} triple $J_0\subset\mathbf F_p$, take the four-sets
 \[
- \sum_{k\in T}(w_{ik}-w_{jk})=0\qquad(i,j\notin T).
+ \{\alpha,\beta,\gamma,i\},\qquad
+ \{\alpha,\beta,i,j\},\qquad
+ \{\alpha\}\cup(J_0+i),
 \]
-For fixed $i\ne j$, exchanging one member of $T$ shows that $w_{ik}-w_{jk}$ is constant over all $k\ne i,j$. The triple sum makes this constant zero. Thus all entries of $w$ are equal and the row sums force $w=0$. Since the barycenter is zero, the affine hull is $W$.
+using all $i\in\mathbf F_p$ in the first and third lists and all unordered pairs in the second. The number of vectors is $2p+\binom p2=\dim W$.
+
+Suppose $w\in W$ is perpendicular to them. For each listed set the sum of its six entries of $w$ is zero. Put $u_i=\sum_{j\in\mathbf F_p,\ j\ne i}w_{ij}$ and $U=\sum_i u_i$. The row constraints give total weight $-U$ between the two parts and $U/2$ on the fixed triangle. The first list therefore gives $u_i=U/2$ for every $i$, so $U=u_i=0$. Write $t_i=w_{\alpha i}+w_{\beta i}$ and $T=\sum_i t_i$. Then $w_{\gamma i}=-t_i$ and $w_{\alpha\beta}=-T$ by the row at $\gamma$ and the triangle sum. The second list gives $w_{ij}=T-t_i-t_j$, whence $0=u_i=(p-2)(T-t_i)$. Thus $T=t_i=0$.
+
+It remains to determine $x_i=w_{\alpha i}=-w_{\beta i}$. The third list gives $\sum_{d\in J_0}x_{i+d}=0$. With $\zeta=\exp(2\pi\sqrt{-1}/p)$, the Fourier multipliers are
+\[
+                  \lambda_k=\sum_{d\in J_0}\zeta^{kd},\qquad k\in\mathbf F_p .
+\]
+The $\lambda_k$ for $k\ne0$ form one Galois orbit, allowing repetitions. None vanishes, since the polynomial $\sum_{d\in J_0}X^d$ with representatives $0,\ldots,p-1$ cannot be a multiple of $\Phi_p=1+\cdots+X^{p-1}$. Also $\lambda_0=3$. Fourier inversion gives $x=0$, and the fixed triangle now has zero row sums and hence zero entries. This proves the basis assertion. Since the barycenter is zero, the affine hull is $W$.
 
 Permutations of $\Omega$ commute with projection in the induced action on $E$, so the group $\Sym_n$ acts transitively on the vertices. Conversely, any isometry preserving $P_n$ fixes zero and therefore preserves \eqref{gram}. The value $g(3)$ distinguishes intersection size three. Indeed,
 \[
@@ -779,6 +854,13 @@ The same Gram matrix tells us which small configurations are impossible in these
 where the extrema are over integers. For $n=10$ the four off-diagonal values are $0,-9/8,-5/4,-3/8$. For $n\ge14$ the minimum is $-q$ and the maximum is $3-3q$. These exhaust the family.
 
 For distinct four-sets $S,T$, the functional $w\mapsto\langle v_S+v_T,w\rangle$ takes the same value $g(4)+g(|S\cap T|)$ at both endpoints. At every other vertex it takes at most $2\max_{0\le t<4}g(t)$, strictly smaller by the displayed bound. Thus the segment is an exposed edge. Any four distinct coplanar vertices would form a convex quadrilateral, since each is extreme. Its diagonals intersect in their interiors, which is impossible for distinct exposed edges. In particular none of these vertex sets contains a copy of any $K_a$, at any scale.
+
+\paragraph{Kites in a projection.}
+The same multipliers give an exact link with \eqref{eq:omega}. For a real list $x$ on $\mathbf F_p$ with sum zero, put $h(x)=\sum_j x_j(e_{\alpha j}-e_{\beta j})\in W$. For $k\ne0$ apply $h/\sqrt p$ to the real and imaginary parts of $(\zeta^{kj})_j$. The resulting two vectors are orthonormal by the geometric sum at $2k$. Identifying their plane with $\C$, the projections of the vertices indexed by $\{\alpha\}\cup(J_0+j)$ and $\{\beta\}\cup(J_0+j)$ are respectively
+\[
+                 \pm \zeta^{kj}\lambda_k/\sqrt p .
+\]
+These $2p$ images form a regular polygon. Normalizing the common factor gives a unit host of $K_{\cos(2\pi k/p)}$ with chord value $\omega_k$ at period $p$. Every such value is integral, which excludes the Gutkin parameters by Theorem~\ref{th:joint}. The kites occur after projection, even though no four vertices in $W$ are coplanar.
 
 \subsection{Every transitive subgroup acts irreducibly}
 Let $H\le\Sym_n$ be transitive on the four-sets. Its order is divisible by $\binom{p+3}4$, hence by $p$. Cauchy's theorem gives an element of order $p$, necessarily a single $p$-cycle since $n<2p$. Its three fixed points form the unique invariant triple $T_0$.
@@ -811,6 +893,206 @@ The row sums of $h_{XY}$ vanish, so $L_{XY}(v_S)=L_{XY}(c_S)=(s_i-s_j)(s_k-s_l)$
 \]
 vanishes at every vertex. It takes the value $16$ at $h_{AB}+h_{CD}\in W$. The four vectors occurring in $Q$ are orthogonal with norm two, so $|Q(w)|\le 2\|w\|^2$ by $2|xy|\le x^2+y^2$. Thus $\|w\|^2+Q(w)/4=g(4)$ is a nonspherical centered ellipsoid through the vertices, proving Theorem~\ref{th:poly}.
 
+\Needspace{13\baselineskip}
+\section{A Galois realization and recovery theorem}\label{sec:transfer}
+\markboth{Galois realization}{}
+We prove Theorem~\ref{th:weighted}. Two problems arise when replacing each vertex by one algebraic integer. Adjoining the angle coefficients could remove the automorphisms needed to recover the vertices. Also, an integral difference of conjugates could cancel a denominator of the angle. We deal with the first problem by retaining the alternating group and with the second by controlling reduction at finitely many primes.
+
+\subsection{Keeping the coefficients fixed}
+\begin{lemma}\label{lem:field}
+Let $B/\Q$ be finite Galois, let $\Lambda$ be a finite set of rational primes and let $n\ge5$. There is a monic $P\in\Z[X]$ of degree $n$ with distinct real roots, discriminant prime to every $\ell\in\Lambda$, and splitting field $L$ satisfying
+\[
+       \Gal(L/\Q)=\Sym_n,\qquad L\cap B=\Q .
+\]
+\end{lemma}
+\begin{proof}
+At each $\ell\in\Lambda$ prescribe a monic irreducible reduction of degree $n$. At three further distinct primes greater than $n$ prescribe squarefree reductions with factor degrees
+\[
+                  (n),\qquad (n-1,1),\qquad (2,1,\ldots,1).
+\]
+Such choices exist over the finite fields. Choose a further prime $q>n$ unramified in $B$ and impose
+\[
+             P(X)\equiv(X^2-q)\prod_{j=1}^{n-2}(X-j)\pmod{q^2}.
+\]
+The quadratic has discriminant $4q$, and all the pairwise resultants of the indicated factors are units at $q$. Thus $v_q(\operatorname{disc}P)=1$.
+
+For each large integer $R$, start with $\prod_{j=1}^n(X-jR)$. By the Chinese remainder theorem, each nonleading coefficient can be adjusted by a bounded integer, with a bound independent of $R$, to achieve the prescriptions. Then $R^{-n}P(RY)$ tends coefficientwise to $\prod_{j=1}^n(Y-j)$. For large $R$ it changes sign across disjoint small intervals about the $n$ simple roots of this limit.
+
+The first reduction type ensures irreducibility over $\Q$. By the factorization theorem of Dedekind \cite[Theorem~1]{Conrad}, the group is transitive, a point stabilizer is transitive on the remaining points, and there is a transposition. Double transitivity supplies all transpositions. Every nontrivial Galois subextension of an $\Sym_n$-extension for $n\ge5$ contains its discriminant quadratic field, by simplicity of $\mathfrak A_n$ and triviality of the center of $\Sym_n$. That quadratic field ramifies at $q$. Since $L\cap B$ is Galois and unramified there, it is trivial.
+\end{proof}
+
+\paragraph{The kite construction in trace coordinates.}
+This lemma also applies to both positive directions of Theorem~\ref{th:kite}, even for $a$ with nonreal conjugates. The columns constructed in \S\S2.2--2.3 have entries in $K=\Q(a)$ before metric rescaling. Subtract the common mean and pad with zeroes if needed to reach length $m\ge5$. Apply Lemma~\ref{lem:field} at degree $m$ with $B$ the normal closure of $K$. Write $r_i$ for the roots. Over the chosen real embedding of $K$, the relative conjugate vectors
+\[
+       x\longmapsto \left(\sum_i x_i r_{\sigma(i)}\right)_{\sigma\in\Sym_m},
+              \qquad x\in K^m,\quad \sum_i x_i=0,
+\]
+give a similarity on the centered columns. Indeed their Gram operator has constant diagonal and constant off-diagonal, and is positive on $e_1-e_2$ since the roots are distinct. The group over $K$ induces every permutation of the roots. Thus the whole permutation host is a relative trace orbit up to similarity. At radius one the antipodal columns stay antipodal. Thus in both host criteria of Theorem~\ref{th:kite} one can require a relative trace orbit up to similarity.
+
+\subsection{A left inverse from the conjugates}
+Return to $n=p+3$ and the prescribed finite set $D\subset\ka$. Let $B$ be the normal closure of $\Q(f(a):a\in D)$. It is totally real since every conjugate of $3-2a$ is positive. Take $\Lambda$ to consist of the primes below places at which some $f(a)$ for $a\in D$ has negative valuation. Apply Lemma~\ref{lem:field} and fix an ordering $r_1,\ldots,r_n$ of the roots.
+
+In any proposed relation take a common multiple $N$ of the finitely many periods involved, using $N=1$ for an empty list. Set $F=B(\omega_k:k\in\Z/N\Z)$ at this period. It contains all the weights in question. The field $F$ is Galois over $\Q$ since $B$ is normal, the cyclotomic action permutes the radicands in \eqref{eq:omega} and both square roots of each belong to $F$. Moreover $F/B$ is solvable. After adjoining $\zeta_N$ the remaining group acts by signs, while the cyclotomic extension is abelian.
+
+Since $\Gal(LB/B)=\Sym_n$, restriction gives
+\[
+  \Gal(LF/F)\simeq\Gal(LB/(LB\cap F))\ \supseteq\ H=\mathfrak A_n.
+\]
+Indeed the quotient $\Gal((LB\cap F)/B)$ is solvable, so the image of the perfect group $H$ is trivial. We use the unique lifts of $H$ fixing $F$. This is why a single $L$ suffices for all periods, even if some lattice field contains the discriminant quadratic field.
+
+Write $W_F$ for the vectors in $W$ with entries in $F$, in the chosen real embedding. Define
+\[
+ T(w)=\sum_{i<j}w_{ij}r_i r_j,\qquad
+ R_\sigma=\pi\big((r_{\sigma(i)}r_{\sigma(j)})_{i<j}\big),\qquad
+ \kappa=\frac{\|R_1\|^2}{\dim W}.
+\]
+Here $1$ denotes the identity. The contrast $h_{AB}$ of \S\ref{sec:quadric} pairs with $R_1$ to give $(r_1-r_2)(r_3-r_4)\ne0$, so $\kappa>0$.
+
+\Needspace{10\baselineskip}
+\begin{lemma}[Recovery]\label{lem:recover}
+For $w\in W_F$ one has
+\begin{equation}\label{eq:recover}
+     w=\frac{1}{|H|\kappa}\sum_{\sigma\in H}\sigma(T(w))R_\sigma .
+\end{equation}
+For rational $w,w'\in W$ the absolute trace satisfies
+\begin{equation}\label{eq:isometry}
+  \operatorname{Tr}_{L/\Q}(T(w)T(w'))=n!\,\kappa\,\langle w,w'\rangle .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The average of $R_\sigma R_\sigma^{\mathsf T}$ over $H$ commutes with $H$. Its eigenspaces in $W$ are invariant. By \S5.3, $H$ acts irreducibly, so the average on $W$ is scalar, with scalar $\kappa$ by its trace. Since $\sigma$ fixes the coefficients, $\sigma(T(w))=\langle w,R_\sigma\rangle$. Applying the average to $w$ proves \eqref{eq:recover}. Averaging instead over $\Sym_n$ with rational coefficients gives \eqref{eq:isometry}.
+\end{proof}
+
+The averaging identity is the usual tight frame identity for an irreducible group orbit \cite{Waldron}. For the general problem of representing a group on the span of conjugates see \cite{Berry}. Here the coefficient field and the integral normalization will both matter.
+
+\subsection{The vertices as algebraic integers}
+Let $h=\gcd(3,n-2)$, $u=(n-2)/h$ and $b=3/h$. In particular $\gcd(u,b)=1$. Define
+\begin{equation}\label{eq:beta}
+  \beta_S=u\sum_{\{i,j\}\subset S}r_i r_j
+       -b\sum_{i\in S}r_i\sum_{j\ne i}r_j .
+\end{equation}
+These are algebraic integers and $\sigma\beta_S=\beta_{\sigma S}$. For $s=\mathbf 1_S$, the projection in \S5.1 gives
+\[
+ (v_S)_{ij}=s_i s_j-\frac{3}{n-2}(s_i+s_j)+\frac{12}{(n-2)(n-1)}.
+\]
+Thus $\beta_S-uT(v_S)$ is a rational constant independent of $S$, since $\sum_{i<j}r_ir_j$ is rational. By \eqref{eq:isometry}, after translation the conjugate vectors are the $v_S$ up to a similarity of scale $u\sqrt{n!\kappa}$. In particular each $\beta_S$ has degree $\binom n4$. This realizes the entire configuration, including the nonspherical ellipsoid in its affine span. Its full isometry group is induced by the Galois action by \S5.1.
+
+Now $d_{ST}=uT(v_S-v_T)$. In comparing two candidate representations of $X$ take $F$ as above containing both weights. Applying \eqref{eq:recover} to $X/u$ gives
+\[
+                         f(a)(v_S-v_T).
+\]
+Two positively proportional directed edges coincide as ordered pairs. Indeed parallel edges on four distinct vertices would be coplanar, and three distinct collinear vertices are impossible by extremality. Reversal changes the sign. Hence the direction recovers $(S,T)$ and the scale recovers $f(a)>0$, giving $a=(3-f(a)^2)/2$. This proves part~\textup{(i)} in the fixed labeled model.
+
+For part~\textup{(iii)}, the same left inverse takes the proposed zero sum, divided by $u$, to $\sum_\omega\omega w_\omega=0$. The converse follows by applying $uT$. The $v_S$ are rational, so applying Theorem~\ref{th:kg} coordinate by coordinate at period $N$ gives exactly the stated conditions. In the same way, if $D$ contains all conjugates $a_i$ of one Gutkin parameter, a rational relation among the $f(a_i)d_{ST}$ requires the vector sum for \emph{each} $i$ to vanish separately by Proposition~\ref{prop:gutind}.
+
+\subsection{Why a vertex difference cannot hide a denominator}
+\begin{lemma}\label{lem:unit}
+For every $a\in D\cup\mathcal P$, $S\ne T$ and $m\in\Z$,
+\[
+      mf(a)d_{ST}\ \text{is integral}\quad\Longleftrightarrow\quad
+      mf(a)\ \text{is integral}.
+\]
+\end{lemma}
+\begin{proof}
+Sufficiency follows from \eqref{eq:beta}. For necessity, suppose $mf(a)$ is nonintegral. Then $a\in D$ by Theorem~\ref{th:joint}. Take a prime of $B$ at which $mf(a)$ has negative valuation and extend it to a prime $\mathfrak p$ of $LB$. Its residue characteristic $\ell$ belongs to $\Lambda$, so all the $r_i$ are distinct modulo $\mathfrak p$.
+
+We show that some conjugate of $d=d_{ST}$ over $B$ is a unit at this fixed prime. All permutations of the roots are available over $B$. If all conjugates vanished modulo $\mathfrak p$, so would every integral linear combination of them. Choose $i\in S\setminus T$, $k\in S\setminus\{i\}$ and distinct $j,l$ outside $S\cup T$, possible since $n\ge10$.
+
+If $\ell\nmid u$, take the double difference
+\[
+       (1-(i\,j))(1-(k\,l))d=u(r_i-r_j)(r_k-r_l).
+\]
+Indeed the row terms of \eqref{eq:beta} cancel, and the contrast on $c_S-c_T$ is $1$, even if $k\in T$. The displayed product is a unit.
+
+If $\ell\mid u$, then $\ell\nmid b$. The single difference is
+\[
+       (1-(i\,j))d\equiv -b(r_i-r_j)\sum_{t\ne i,j}r_t
+                     \pmod{\mathfrak p}.
+\]
+The same formula holds with $l$ replacing $j$. The two sums differ by $r_l-r_j$, a unit, so they cannot both vanish. This again contradicts the assumed vanishing.
+
+The chosen conjugation fixes $mf(a)$ and gives a conjugate of the product with negative valuation. Integrality is invariant under conjugation, proving the claim.
+\end{proof}
+
+In fact for any $m$ with $mX$ integral, the numbers $mf(a)\beta_S$ and $mf(a)\beta_T$ are integral by Lemma~\ref{lem:unit}. They are conjugate over $\Q$ since $H$ is transitive on four-sets and lifts fixing $f(a)$. Their difference is $mX$. Conversely every difference of algebraic integers is integral.
+
+For $m=1$ Lemma~\ref{lem:unit} proves the radius test in part~\textup{(ii)} by Theorem~\ref{th:joint}. Every generator $\omega d_{UV}$ is integral. Conversely, if $X$ is integral then $f(a)$ is one of the frequencies and $X$ itself is a generator. For a Gutkin angle the full statement for $m$ follows from \eqref{eq:den}, while the recovered parameter gives the acute angle and its unique harmonic by \S\ref{sec:gutkin}. This completes the proof of Theorem~\ref{th:weighted}.
+
+\Needspace{16\baselineskip}
+\subsection{Decoding without knowing the period}\label{sec:decode}
+The proof above compares two proposed representations in a common extension. There is also a test using only $X$ and the fixed vertex model. In particular one need not know which frequencies to adjoin.
+
+\begin{corollary}\label{cor:read}
+Suppose $X$ is as in Theorem~\ref{th:weighted}\textup{(i)}. Form the positive element
+\[
+          Y=\frac{1}{[L(X):L]}\operatorname{Tr}_{L(X)/L}(X^2)\in L .
+\]
+Exactly one unordered pair $\{U,V\}$ satisfies
+\begin{equation}\label{eq:read}
+                  Y/d_{UV}^2\ \in\ L^{\mathfrak A_n}.
+\end{equation}
+This is the original pair. Order it so that $X/d_{UV}>0$. Then $a=(3-(X/d_{UV})^2)/2$.
+\end{corollary}
+\begin{proof}
+Choose $F$ as in \S6.2 with $f(a)\in F$. The normalized trace is unchanged on passing to $LF$, by the tower law. Thus $Y=d_{ST}^2\rho$, where $\rho$ is the average of the images of $f(a)^2$ under $\Gal(LF/L)$. Each image is positive, and $\rho\in L\cap F$ since $F/\Q$ is normal. As $H=\mathfrak A_n$ lifts fixing $F$, the true pair passes.
+
+For another pair passing the test, put $q=d_{ST}/d_{UV}$. Then $q^2$ is fixed by $H$, so $\sigma\mapsto\sigma(q)/q$ is a homomorphism from $H$ to $\{\pm1\}$. Perfection forces it to be trivial. Apply the averaging proof of Lemma~\ref{lem:recover} with coefficients fixed by $H$, now in $L^H$. From $d_{ST}=q d_{UV}$ we obtain $v_S-v_T=q(v_U-v_V)$. Section~\ref{sec:edge} rules out a different unordered pair. Positivity of the original weight gives the orientation and the stated formula.
+\end{proof}
+
+The test is finite. It suffices to check invariance under generators of $\mathfrak A_n$ in the known splitting field. This is an exact reconstruction statement, with no efficiency bound.
+
+\paragraph{What the trace loses.}
+The last use of $X$ is essential, even to decide whether the kite has a unit-radius host. Choose $D$ containing the fifth Gutkin parameter $-1/4$ and take a model unramified at $5$, as in \S\ref{sec:worked}. Compare on the same edge
+\[
+ \begin{array}{ll}
+ a_1=\cos(2\pi/5)=(\sqrt5-1)/4, & f(a_1)^2=(7-\sqrt5)/2,\\
+ a_2=-1/4,                     & f(a_2)^2=7/2 .
+ \end{array}
+\]
+Since $\Q(\sqrt5)$ ramifies at $5$, it is not contained in $L$. The two images of $(7-\sqrt5)/2$ over $L$ have mean $7/2$. Thus for $X_i=f(a_i)d_{ST}$ the normalized traces of the squares agree,
+\[
+                Y_1=Y_2=\tfrac72 d_{ST}^2.
+\]
+The trace identifies the same unordered pair in both cases. Yet the period-five weight gives an integral difference and a radius-one host, while the fifth billiard harmonic gives a nonintegral difference with least multiplier two. The original number retains this distinction.
+
+\clearpage
+\subsection{One field, three angles and 210 vertices}\label{sec:worked}
+Take $n=10$, $D=\{-1/2,-2/3,-1/4\}$ and
+\[
+          P(X)=(X-12)\prod_{j=1}^9(X-j)+1 .
+\]
+Here $B=\Q(\sqrt{13/3},\sqrt{7/2})$, $\Lambda=\{2,3\}$ and $B$ is unramified outside $2,3,7,13$. The ten open intervals of radius $1/2$ about $1,\ldots,9,12$ each contain a root by opposite signs at the endpoints. The squarefree factor degrees modulo $5,31,23$ are respectively $(10),(1,9),(2,3,5)$. The fifteenth power of the last cycle type is a transposition. Thus the group is $\Sym_{10}$. The discriminant is prime to $6$ and is $267=3\cdot89$ modulo $89^2$, giving disjointness from $B$ as in Lemma~\ref{lem:field}.
+
+For these roots $u=8$, $b=3$ and $\kappa=113$. To see the last value, apply the average in Lemma~\ref{lem:recover} to $h_{AB}$ of squared norm four. Then $4\kappa$ is the mean of $(r_i-r_j)^2(r_k-r_l)^2$ over ordered distinct indices. This symmetric polynomial of degree four is unchanged on dropping the constant perturbation $+1$, since the first four elementary symmetric functions are unchanged. Averaging over the integer labels gives $452$.
+
+For \emph{each} of the $210\cdot209$ ordered edges the same test gives the following values. The multiplier is the least positive $m$ making $mX$ integral.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Parameter & Weighted difference & Multiplier & Interpretation\\\midrule
+$-1/2$ & $2d_{ST}$ & $1$ & Period three, radius one\\
+$-2/3$ & $\sqrt{13/3}\,d_{ST}$ & $3$ & Harmonic four, radius $>1$\\
+$-1/4$ & $\sqrt{7/2}\,d_{ST}$ & $2$ & Harmonic five, radius $>1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example let $S=\{1,2,3,4\}$ and $T=\{1,2,3,5\}$. Formula \eqref{eq:beta} gives
+\[
+ d_{ST}=(r_4-r_5)\left(8(r_1+r_2+r_3)-3\sum_{j\notin\{4,5\}}r_j\right).
+\]
+For the second row of the table $X^2$ already lies in $L$, so $Y=X^2$. The only unordered pair passing \eqref{eq:read} gives the quotient $13/3$, whence $a=-2/3$. For other weights the final step uses $X$ itself, since averaging the square can change the weight.
+
+The polynomial $P$ has degree ten, whereas each vertex integer \eqref{eq:beta} has degree $210$.
+
+\paragraph{Verification.}
+The script \texttt{check\_galois.py} certifies the real intervals, finite-field factors by Frobenius gcd degrees and the discriminant by a resultant. Newton sums give the three entries of the average indexed by pair overlap. The script tests its action on all vertices, the bases from all $35$ triples, distinct directed edge directions and both contrasts in Lemma~\ref{lem:unit}.
+
+For the displayed edge, the script also eliminates all $21{,}944$ other unordered pairs. Invariance in \eqref{eq:read} would require
+\[
+       \sigma(d_{ST})d_{UV}=\pm d_{ST}\sigma(d_{UV})
+\]
+for every even $\sigma$, since $Y=(13/3)d_{ST}^2$. Test the cycles $(1\,2\,k)$ for $3\le k\le10$ after reduction modulo $5$, using the ten successive Frobenius images of $t\bmod P(t)$ in $\mathbf F_5[t]/(P(t))$ as roots. Any ordering is available at a suitable prime since the Galois group is $\Sym_{10}$. For each false pair at least one cycle rules out both signs. Using cross products avoids division by any reduced edge.
+
 \clearpage
 \section{Exact checks and scope}\label{sec:checks}
 \markboth{Exact checks}{}
@@ -824,6 +1106,7 @@ Host radii & $a=1/3$ & Column counts and normalized radius\\
 Gutkin & $2\le n<m\le1000$ & 498,501 polynomial pairs\\
 Klein--Gordon & $1\le N\le600$ & Rational rank after removing duplicates\\
 Polytopes & $n=10,14,16$ & Ranks $35,77,104$ and the quadric\\
+Galois orbit & $n=10$ & Trace, bases and $43{,}890$ directed edges\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -886,7 +1169,7 @@ Multiplying gives $a^N s>(LM)^d F(1)\ge(LM)^d$. All three tests apply to $G$ wit
 
 The program \texttt{check\_factors.py} enumerates the $897{,}791$ tuples $(N,a,d,s)$ with the stated range, degree and divisor conditions. Of these, $8{,}501$ satisfy $uv=U$ using the first residues. Just $21$ pass both tests modulo $M$, and none satisfies both strict size bounds. This certifies irreducibility throughout the stated finite range by Gauss's lemma.
 
-\paragraph{Archive and code.}\doi{10.5281/zenodo.25676835} archives the paper, its source and all verification programs, and always resolves to the latest version. The same files are kept in the repository \href{https://github.com/luckyseoul/finite-orbits}{luckyseoul/finite-orbits} on GitHub. Every finite check above is reproduced by the script \texttt{verify.py} with the option \texttt{--full}.
+\paragraph{Archive and code.}The archive DOI \doi{10.5281/zenodo.25676835} covers all deposited versions. This revision and its checks are maintained at \href{https://github.com/luckyseoul/finite-orbits}{luckyseoul/finite-orbits}. Run \texttt{python3 verify.py --full} to reproduce the finite checks.
 
 \paragraph{Research and preparation.}
 This paper combines four research drafts. OpenAI ChatGPT and Codex agents contributed to the mathematical ideas, proofs, literature searches, writing, figures and verification code. Separate AI reviews tested the arguments. The paper has not undergone independent human peer review.
@@ -897,12 +1180,14 @@ This paper combines four research drafts. OpenAI ChatGPT and Codex agents contri
 Perfect and almost perfect homogeneous polytopes.
 \emph{J. Math. Sci.} \textbf{271} (2023), 762--777.
 \doi{10.1007/s10958-023-06765-8}. \arx{2304.12211}.
+\bibitem{Berry} N. Berry, A. Dubickas, N. D. Elkies, B. Poonen and C. Smyth. The conjugate dimension of algebraic numbers. \arx{math/0308069}.
 \bibitem{Bi} M. Bialy. Billiard characterization of spheres. \emph{Math. Ann.} \textbf{374} (2019), 1353--1370. \doi{10.1007/s00208-019-01831-6}.
 \bibitem{B} A. Borisov, M. Filaseta, T. Y. Lam and O. Trifonov. Classes of polynomials having only one non-cyclotomic irreducible factor. \emph{Acta Arith.} \textbf{90} (1999), 121--153. \doi{10.4064/aa-90-2-121-153}.
 \bibitem{Christov} O. Christov.
 Near-integrability of periodic Klein--Gordon lattices.
 \emph{Symmetry} \textbf{11} (2019), 475.
 \doi{10.3390/sym11040475}. See also \arx{1902.03903}, Remark 2 following (2.11).
+\bibitem{Conrad} K. Conrad. \href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/galois-Q-factor-mod-p.pdf}{Galois groups over $\Q$ and factorizations mod $p$}. Expository notes.
 \bibitem{C} V. Cyr. A number theoretic question arising in the geometry of plane curves and in billiard dynamics. \emph{Proc. Amer. Math. Soc.} \textbf{140} (2012), 3035--3040. \doi{10.1090/S0002-9939-2012-11258-4}.
 \bibitem{E} S. Eberhard. Almost all sets of $d+2$ points on the $(d-1)$-sphere are not subtransitive. \emph{Mathematika} \textbf{59} (2013), 267--268. \doi{10.1112/S0025579313000053}.
 \bibitem{FR} G. C. G. Ferreira and S. Ribas. Arithmetic properties of arguments of algebraic numbers on the unit circle. \arx{2602.23597} (2026).
@@ -912,6 +1197,7 @@ Near-integrability of periodic Klein--Gordon lattices.
 \bibitem{OAI} OpenAI. A classification of finite Euclidean Ramsey configurations. \href{https://github.com/openai/math/blob/main/preprints/A-classification-of-finite-Euclidean-Ramsey-configurations-September-23-2026/paper.pdf}{OpenAI Math Release, result 172} (23 September 2026).
 \bibitem{P1} D. P\'alv\"olgyi. A nearcircumsphere-Ramsey theorem for solvable transitive configurations. Preprint (2026), \arx{2608.10865}.
 \bibitem{P2} D. P\'alv\"olgyi. Transitive sets and Graham's radius conjecture. \href{https://hexagonmath.org/pdf/2611.00890v1}{Hexagon 2611.00890} (22 November 2026).
+\bibitem{Perry} N. Perry. \href{https://github.com/luckyseoul/galois-spectral-gaps/blob/cac63efd18594ff3d518e1472505035caa60254b/galois-spectral-gaps.pdf}{Galois conjugation and uniqueness of minimum adjacency gaps}. Research draft (2026). \doi{10.5281/zenodo.25678803}.
 \bibitem{PC} L. Pistone, S. Chibbaro, M. D. Bustamante, Y. V. Lvov and M. Onorato.
 Universal route to thermalization in weakly-nonlinear one-dimensional chains.
 \emph{Mathematics in Engineering} \textbf{1} (2019), 672--698.
@@ -923,6 +1209,7 @@ Thermalization in the discrete nonlinear Klein--Gordon chain in the wave-turbule
 \bibitem{RD} M. Ramras and E. Donovan. The automorphism group of a Johnson graph.
 \emph{SIAM J. Discrete Math.} \textbf{25} (2011), 267--270. \doi{10.1137/090765596}.
 \bibitem{Speyer} D. E. Speyer. Answer to \emph{Tell me an algebraic integer that isn't an eigenvalue of the sum of two permutations}. \href{https://mathoverflow.net/questions/263885/tell-me-an-algebraic-integer-that-isnt-an-eigenvalue-of-the-sum-of-two-permutat/264035\#264035}{MathOverflow, answer 264035} (8 March 2017).
+\bibitem{Waldron} S. Waldron. \href{https://www.math.auckland.ac.nz/~waldron/Preprints/Group-frames/group-frames.pdf}{Group frames}.
 \bibitem{W} L. C. Washington.
 \emph{Introduction to Cyclotomic Fields}, 2nd ed.
 Graduate Texts in Mathematics 83, Springer, 1997.
