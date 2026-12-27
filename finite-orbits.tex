@@ -1,0 +1,915 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,geometry,booktabs}
+\usepackage{xcolor,fancyhdr,titlesec,enumitem}
+\usepackage{needspace,caption,tikz}
+\usepackage{hyperref,bookmark}
+\captionsetup{font=small,labelfont={bf,color=ink},labelsep=period,skip=5pt}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\ka}{\mathcal A}
+\geometry{left=1.05in,right=1.05in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=19pt,footskip=30pt}
+\definecolor{ink}{HTML}{123E50}
+\definecolor{rust}{HTML}{994123}
+\definecolor{slate}{HTML}{435E6C}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Finite orbits and the arithmetic of angles},
+pdfauthor={Nicholas Perry},pdfsubject={Cyclic kites, Gutkin billiards, Klein-Gordon resonances and homogeneous polytopes}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape\color{ink}Finite orbits and the arithmetic of angles}
+\fancyhead[R]{\small\color{slate}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection.}{.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection.}{.5em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{4pt}
+\newtheoremstyle{paper}{7pt plus 1pt}{6pt plus 1pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\N}{\operatorname{N}}
+\newcommand{\arx}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1pt}
+\setlist{leftmargin=1.9em,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlength{\emergencystretch}{1em}
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\subsubsection}[runin]{\normalfont\bfseries\color{ink}}{}{0pt}{}[.]
+\titlespacing*{\subsubsection}{0pt}{9pt}{.55em}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+{\LARGE\bfseries\color{ink}Finite orbits and the arithmetic of angles\par}
+\vspace{5pt}
+{\large\color{slate}Cyclic kites, Gutkin billiards, Klein--Gordon resonances\\[2pt]
+and homogeneous polytopes\par}
+\vspace{10pt}
+{\large Nicholas Perry\par}
+\vspace{3pt}
+{\small Independent researcher, Council Bluffs, Iowa, USA\\
+\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006-4412-4445}\quad$\cdot$\quad Research preprint\quad$\cdot$\quad 26 December 2026}
+\end{center}
+\begin{abstract}
+We characterize the cyclic kites that embed in a finite transitive set. If a host exists, every radius above the kite's circumradius is possible. For algebraic parameters with all conjugates in $(-1,1)$, equality of radii selects exactly the angles of interior modes of a periodic Klein--Gordon chain. We determine all rational relations among its distinct frequencies at unit mass. We recover the unique harmonic of an acute Gutkin angle by a direct proof. The corresponding kite requires a larger radius. We also construct homogeneous polytopes with no four coplanar vertices. Their vertices lie on a nonspherical centered ellipsoid although every vertex-transitive subgroup acts irreducibly.
+\end{abstract}
+\section{One chord, two arithmetic tests}\label{sec:intro}
+\markboth{Introduction}{}
+On the unit circle fix a diameter $RL$ and reflect a point $U$ across that diameter to obtain $D$. In coordinates, with $-1<a<1$, write
+\[
+ K_a=\{R,L,U,D\},\qquad R,L=(\pm1,0),\qquad U,D=(a,\pm\sqrt{1-a^2}).
+\]
+Interchanging $R$ and $L$ replaces $a$ by $-a$. We mark $R$ to specify the chord. The half-angle $\delta=\tfrac12\arccos a$ and the chord $RU$ determine the number
+\begin{equation}\label{eq:chord}
+ f(a)=\sqrt{1+\|R-U\|^2}=\sqrt{3-2a}=\sqrt{1+4\sin^2\delta}.
+\end{equation}
+A \emph{host} is a finite Euclidean set containing a congruent copy of $K_a$ and admitting a transitive group of isometries. Its radius is the circumradius in its own affine span. The diameter forces that radius to be at least one.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \a/\x/\first in {-0.5/0/1,-0.6666666667/6.4/0}{
+\begin{scope}[shift={(\x,0)}]
+\pgfmathsetmacro{\b}{sqrt(1-\a*\a)}
+\begin{scope}[scale=1.78]
+\draw[ink!45,line width=.65pt] (0,0) circle (1);
+\ifnum\first=1
+\draw[densely dashed,ink!55] (120:1)--(60:1)--(0:1) (240:1)--(300:1)--(0:1);
+\foreach \j in {60,300}\fill[ink!65] (\j:1) circle (1.45pt);
+\fi
+\filldraw[draw=ink,fill=ink!4,line width=.8pt] (1,0)--(\a,\b)--(-1,0)--(\a,-\b)--cycle;
+\draw[ink!55,dashed] (-1,0)--(1,0) (\a,\b)--(\a,-\b);
+\draw[rust,line width=1.6pt] (1,0)--(\a,\b);
+\draw[ink,thin] (0,0)--(\a,\b);
+\draw[ink,thin] (.33,0) arc[start angle=0,end angle={acos(\a)},radius=.33];
+\node at (.098,.143) {\footnotesize $2\delta$};
+\foreach \xx/\yy/\where/\lab in {1/0/right/R,-1/0/left/L,\a/\b/above left/U,\a/-\b/below left/D}{
+\fill[ink] (\xx,\yy) circle (1.65pt) node[\where,inner sep=3.1pt] {$\lab$};}
+\end{scope}
+\node at (0,-2.40){\ifnum\first=1 $a=-1/2,\quad f(a)=2$\else $a=-2/3,\quad f(a)=\sqrt{13/3}$\fi};
+\end{scope}}
+\end{tikzpicture}
+\captionsetup{hypcap=false}\captionof{figure}{The highlighted chord determines $f(a)$. At left the kite lies in a regular hexagon. At right the kite comes from the fourth billiard harmonic. Every finite transitive host of this second kite has radius strictly greater than one.}\label{fig:two}
+\end{center}
+\newpage
+\subsection{The arithmetic of the radius}
+Let $\ka$ be the set of algebraic numbers all of whose conjugates, including the number itself, belong to the real interval $(-1,1)$. A \emph{Gutkin angle} here is an acute angle $\delta$ satisfying $\tan(n\delta)=n\tan\delta$ for an integer $n>1$. We use the frequencies of the periodic unit-mass Klein--Gordon chain with unit coupling, as defined in \eqref{eq:omega} below.
+\Needspace{6\baselineskip}
+\begin{theorem}\label{th:joint}
+Every $a\in\ka$ admits a finite transitive host for $K_a$. Within $\ka$ the following conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $K_a$ admits a host of radius one.
+\item $2a$ is an algebraic integer.
+\item $f(a)$ is an algebraic integer.
+\item $a=\cos(2\pi k/N)$ for some integers $N\ge3$ and $0<k<N/2$.
+\end{enumerate}
+The values $f(a)$ for distinct parameters satisfying these conditions are linearly independent over $\Q$. On adjoining $1$, the only relation up to scalar multiplication is $f(-1/2)=2\cdot1$ when that parameter is present.
+
+For a Gutkin angle put $z=e^{2i\delta}$ and $a=\cos(2\delta)$. Then $a\in\ka$, exactly one index $n>1$ works, and none of \textup{(i)--(iv)} holds. More precisely, let $A$ be the positive leading coefficient of the primitive minimal polynomial of $z$. For every $c\in\Z$,
+\begin{equation}\label{eq:den}
+       c f(a)\ \text{is an algebraic integer}\quad\Longleftrightarrow\quad A\mid c^2,
+       \qquad A>1 .
+\end{equation}
+In particular $f(a)$ cannot be an integer linear combination of periodic lattice frequencies, even if their periods differ.
+\end{theorem}
+\begin{proof}
+The host assertions, including \textup{(i)}$\Leftrightarrow$\textup{(ii)}, follow from Theorem~\ref{th:kite}. Since $f(a)^2=3-2a$, integrality of $f(a)$ is equivalent to that of $2a$. Under \textup{(ii)}, a root $w$ of $X^2-2aX+1$ is an algebraic integer with all conjugates on the unit circle. By Kronecker's argument its powers have bounded degree and their monic minimal polynomials have bounded integer coefficients, by the elementary symmetric functions. There are only finitely many such powers. Thus $w$ is a root of unity, proving \textup{(iv)}. Conversely $2a=w+w^{-1}$ is then integral, and a regular $2N$-gon contains the kite. For a finite list take the least common multiple of the periods. Theorem~\ref{th:kg} gives independence because $a=1$ is excluded, and gives the stated relation on adjoining $1$.
+
+For a Gutkin angle apply Theorem~\ref{th:shape} and Lemma~\ref{lem:arch}. Each conjugate of $a$ is half the sum of a conjugate of $z$ and its inverse. All these images of $z$ have modulus one and none equals $\pm1$, so $a\in\ka$. The primitive polynomial of $z$ has constant term of modulus $A$ since all its roots have modulus one. Thus $Az$ and $Az^{-1}$ are integral. If $A\mid c^2$, then $c^2(3-z-z^{-1})$ is integral and so is $cf(a)$.
+
+Conversely take $c\ne0$. For each prime $p\mid A$, Lemma~\ref{lem:local} gives a $p$-adic image $y$ of $z$ with $v_p(y)=-v_p(A)$. Since $y$ is the only term of negative valuation in $3-y-y^{-1}$, integrality of $c^2 f(a)^2$ forces $2v_p(c)\ge v_p(A)$. This proves \eqref{eq:den}, including the immediate case $c=0$. Every lattice frequency is integral by \eqref{eq:omega}, which gives the final assertion.
+\end{proof}
+
+\subsection{From a possible host to a prescribed orbit}
+Theorem~\ref{th:joint} asks for the existence of a host. Proposition~\ref{prop:inf} determines all possible host radii. Prescribing the host changes the problem. In Theorem~\ref{th:poly} we construct finite transitive orbits on which every pair spans an exposed edge. No four distinct points are coplanar, so no such orbit can contain even the square $K_0$. Yet every orbit in the family lies on a nonspherical centered ellipsoid, despite the irreducibility of every transitive subgroup. This answers Question~2 of Berestovski\u{\i} and Nikonorov \cite{BN}.
+
+The proofs use the symmetries of a proposed identity. In \S\ref{sec:kite}, the coefficients of an affine relation can be transported while the coordinate permutations stay fixed. In \S\ref{sec:gutkin}, two candidate indices must agree at the same exceptional conjugate. In \S\ref{sec:kg}, every allowed sign change preserves a minimal rational dependence. The last argument, in \S\ref{sec:poly}, uses permutations alone. It recovers intersection sizes from inner products and distinguishes irreducibility of the action from uniqueness of a centered quadric. Section~\ref{sec:checks} describes the exact checks. The four proofs can be read independently.
+
+\Needspace{10\baselineskip}
+\section{Transitive embeddings of cyclic kites}\label{sec:kite}
+\markboth{Cyclic kites}{}
+A finite Euclidean set is \emph{transitive} if its isometry group acts transitively on its points. A set is \emph{subtransitive} if it embeds isometrically into such a set in some finite dimension. We use the normalized kite $K_a$ of \S\ref{sec:intro}.
+Every nondegenerate cyclic kite is similar to one of these. The symmetry axis is the perpendicular bisector of the chord $UD$ and passes through the circle center, so $RL$ is a diameter.
+
+\Needspace{6\baselineskip}
+\begin{theorem}\label{th:kite}
+The following criteria hold for $-1<a<1$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $K_a$ is subtransitive if and only if $a$ is algebraic and every \emph{real} conjugate of $a$ lies in $(-1,1)$. The criterion is unchanged if one asks only for a nonconstant affine map taking the four points into a finite transitive set.
+\item $K_a$ has a finite transitive host of circumradius one if and only if $2a$ is an algebraic integer and every conjugate of $a$ has modulus less than one.
+\end{enumerate}
+\end{theorem}
+
+For example, every rational parameter in $(-1,1)$ works in (i), while only $0,\pm1/2$ work in (ii). The algebraic parameter $\sqrt2-1$ fails (i) because another real conjugate is $-\sqrt2-1$. Nonreal conjugates can separate the two criteria even when $2a$ is integral over $\Z$. Take $a$ to be the real root of $T^3+T-1$. This cubic is irreducible by the rational root test and strictly increasing on $\R$. Its other roots have modulus $1/\sqrt a>1$ by their product.
+
+\subsubsection{Earlier work}
+Leader, Russell and Walters \cite[Corollary 2]{LRW} excluded every transcendental $a$. Their more general result excludes almost every cyclic quadrilateral. Eberhard \cite{E} extended the generic obstruction to nonconstant affine maps for $d+2$ points on a sphere in $\R^d$. Theorem~\ref{th:kite}(i) completes the parameter test for the kite family. Its positive direction constructs a host using all the embeddings of $\Q(a)$ at once.
+
+The related coloring problem asks whether every finite coloring of some sufficiently high-dimensional Euclidean space contains a monochromatic congruent copy. Every cyclic quadrilateral is Ramsey by \cite[Corollaries 7.4--7.5]{OAI}, which also settles \cite[Conjecture 3]{LRW} negatively. P\'alv\"olgyi \cite[Appendix H]{P1} studies obstacles to controlling the radius for the transcendental kites. The radius theorem of \cite[Theorem 1.1]{P2} concerns monochromatic copies on spheres of radius strictly larger than the intrinsic radius. Here the four points must lie in one finite orbit. For the unrestricted criterion we could equivalently require a solvable transitive group, by \cite[Corollary~3.6]{P2} applied to the host. That corollary allows an increase in radius.
+
+\subsection{Permutation orbits and the necessary conditions}\label{sec:perm}
+We write $r,l,u,d$ for images of the four points. Their affine relation is
+\begin{equation}\label{eq:aff}
+                  u+d=(1+a)r+(1-a)l .
+\end{equation}
+Any affine image in a finite transitive set can be represented, up to a common similarity, by four columns that are coordinate permutations of one another. Indeed, center the host at its centroid and let $G$ be its finite isometry group on its affine span. The map
+\[
+                 z\longmapsto |G|^{-1/2}(gz)_{g\in G}
+\]
+is isometric on its affine span and sends points in the same orbit to block permutations of one another. The centroid is the circumcenter since all points are equidistant from it. If $r=l$, then $r=(u+d)/2$, and equality of norms forces $r=u=d$. Thus a nonconstant image has $r\ne l$.
+
+\Needspace{5\baselineskip}
+\begin{lemma}\label{lem:columns}
+Suppose the four columns are permutations of a common list, satisfy \eqref{eq:aff} and have $r\ne l$ and $(r-l)\cdot(u-d)=0$. Then the orbit of the list under coordinate permutations contains a similar copy of $K_a$. If $l=-r$, rescaling this copy to unit circumradius also gives the host unit circumradius.
+\end{lemma}
+\begin{proof}
+Put $c=(r+l)/2$, $h=(r-l)/2$, $k=(u-d)/2$. Then
+\[
+          r,l=c\pm h,\qquad u,d=c+ah\pm k .
+\]
+Equality of the four norms gives $c\perp h$ and $\|k\|^2=(1-a^2)\|h\|^2$. Since $h\perp k$, translation by $-c$ and scaling by $1/\|h\|$ give the desired kite. If $l=-r$ the orbit is on the sphere of radius $\|h\|$ about zero and contains two antipodes.
+\end{proof}
+
+\subsubsection{Transporting the affine relation}
+Fix permutations that give $l,u,d$ from $r$. Equation~\eqref{eq:aff} is linear in $r$ over $\Q(a)$. We can normalize one nonzero entry of $r-l$ to one. The resulting system has a solution over $\Q(a)$ by Gaussian elimination, since it has a real solution. Any embedding $\Q(a)\to\R$ taking $a$ to $b$ now gives a solution by the same permutations, still with $r\ne l$.
+
+If $b>1$, the transported equation reads
+\[
+                  r=\frac{u+d+(b-1)l}{1+b}.
+\]
+This is a strict convex combination of vectors of the same norm as $r$, which forces $l=r$. The case $b<-1$ follows on interchanging $r$ and $l$. For transcendental $a$ we can take any transcendental $b>1$. For algebraic $a$ we can take every real conjugate, and neither endpoint can be a conjugate because it is rational. This proves the necessity in~(i).
+
+\subsubsection{The additional constraint at radius one}
+In a unit-radius host centered at zero, the distance $\|r-l\|=2$ forces $l=-r$. Thus $(P+Q)r=2ar$ for permutation matrices giving $u=Pr$, $d=Qr$. The integral matrix $P+Q$ has operator norm at most two. It follows that $2a$ is an algebraic integer and that all conjugates of $a$ have modulus at most one. If some conjugate $z$ has modulus one, then $z^{-1}=\bar z$ is also a conjugate. The minimal polynomial of $a$ and its reciprocal have a common root, so they are proportional by irreducibility. This would make $a^{-1}$ a conjugate, which is impossible. This proves the necessity in~(ii).
+
+\subsection{Constructing an unrestricted host}
+For the converse in~(i) we use rows with four entries. A finite list of rows with positive rational weights is equivalent, after clearing denominators, to a list with repetitions. We seek the same multiset in each column. Including the row $(r,l,d,u)$ with the same weight as $(r,l,u,d)$ guarantees the orthogonality in Lemma~\ref{lem:columns}.
+
+\Needspace{5\baselineskip}
+\begin{lemma}\label{lem:mix}
+Suppose there are real numbers $s_1,\dots,s_n$, a permutation $\pi$ of their indices and a rational doubly stochastic matrix $C=(c_{ji})$ such that
+\begin{equation}\label{eq:mix}
+ w_j=\tfrac12\big((1+a)s_j+(1-a)s_{\pi(j)}\big)=\sum_i c_{ji}s_i .
+\end{equation}
+If $s_j\ne s_{\pi(j)}$ for some $j$, then $K_a$ is subtransitive.
+\end{lemma}
+\begin{proof}
+Start with one row $(s_j,s_{\pi(j)},w_j,w_j)$ for each $j$. In each of the last two columns we will add, relative to each of the first two, the signed multiset
+\begin{equation}\label{eq:tel}
+                  \sum_i c_{ji}\delta_{s_i}-\delta_{w_j}
+\end{equation}
+for every $j$. Here $\delta_x$ denotes unit mass at $x$. This suffices by the column sums of $C$.
+
+Choose a common denominator $q$ of $C$ and a power of two $M\ge\max(2,q)$. For each $j$ label the leaves of a complete binary tree of $M$ leaves with $qc_{ji}$ copies of $s_i$ for each $i$, and $M-q$ copies of $w_j$. Give each internal node the mean of its children. The root is $w_j$ by \eqref{eq:mix}. At an internal node of depth $h$ with label $t$ and children labeled $x,y$, append
+\[
+                (t,t,x,y),\quad(t,t,y,x)
+         \qquad\text{each with weight }\frac{M}{q}2^{-h-1}.
+\]
+The root has depth zero. Every row obeys \eqref{eq:aff}. In the difference between an output column and an input column, each nonroot internal label cancels against the contribution from its parent. The leaves contribute $1/q$ each and the root contributes $-M/q$, giving exactly \eqref{eq:tel}. Lemma~\ref{lem:columns} now applies.
+\end{proof}
+
+\subsubsection{A simultaneous construction for the conjugates}
+Assume $a$ satisfies the arithmetic condition in~(i). Write $F=\Q(a)$, $m=[F:\Q]$. In a rational basis of $F$, multiplication by $a$ has a rational matrix $A$. Over $\R$ it splits into real lines and complex planes, one line per real conjugate and one plane per nonreal conjugate pair. Indeed the embeddings identify $F\otimes_{\Q}\R$ with the product of these spaces, with $A$ acting on each as multiplication by the corresponding conjugate $b$.
+
+First choose points $v_j$ in this real space and a permutation $\pi$. On a real line take $1,-1$ and interchange them. On a complex plane take the vertices of a regular $k$-gon centered at zero with circumradius one. Let $\pi$ rotate it by one step of signed angle $\theta=\pm2\pi/k$. In each case the points are supported on their own summand. We claim that
+\[
+          z_j=\tfrac12\big(v_j+v_{\pi(j)}+A(v_j-v_{\pi(j)})\big)
+\]
+lies strictly inside the interval or polygon in that summand. On a real line this follows from $|b|<1$. On a complex plane the multiplier is
+\[
+           \psi(\theta)=\tfrac12(1+b+(1-b)e^{i\theta}),
+           \qquad |\psi(\theta)|^2=1+(\operatorname{Im} b)\theta+O(\theta^2).
+\]
+Choose the sign opposite to $\operatorname{Im} b$. For $k$ sufficiently large the linear decrease gives $|\psi(\theta)|^2<\cos^2(\pi/k)$, as required by the inradius of the polygon. This is why even large nonreal conjugates cause no obstruction.
+
+Collect the $n$ points as rows of a matrix $V$ in the original basis, and the corresponding $z_j$ as rows of $Z$. There is a strictly positive doubly stochastic matrix $C_0$ with $C_0 V=Z$. Indeed, for a small $\eta>0$ each $z_j/(1-\eta)$ is still interior in its summand. Express one such point per summand as a convex combination of its vertices, then rotate the coefficients cyclically for the other points there. The resulting block diagonal matrix $B$ is doubly stochastic. Since the vertices sum to zero,
+\[
+         C_0=(1-\eta)B+\frac{\eta}{n}\mathbf1\mathbf1^{\mathsf T}
+\]
+has the desired properties.
+
+\subsubsection{Keeping the identities exact}
+We need rational coordinates in the original basis. For any sufficiently close matrix $V'$ define $Z'$ by the same formula for $z_j$, keeping $A$ and $\pi$ fixed. The columns of $[\mathbf1\;V']$ are independent, since the original points affinely span $\R^m$. Choose a continuous left inverse $H'$ of that matrix locally, for instance by a fixed nonsingular minor. Put
+\[
+         E'=Z'-C_0V',\qquad C'=C_0+[0\;E']H' .
+\]
+Then $C'\mathbf1=\mathbf1$, $C'V'=Z'$. Also $\mathbf1^{\mathsf T} E'=0$ since $\sum z'_j=\sum v'_j$. Thus $C'$ preserves the column sums too. It is positive by continuity since $E'=0$ at $V'=V$.
+
+Take $V'$ rational and close enough that the paired points remain distinct. Then $Z'$ is rational as well. The linear equations on $C'$ have rational coefficients, so rational solutions are dense in the real solution space by Gaussian elimination. Choose a strictly positive rational solution $C$. The rows of $V'$ are now elements $s_j$ of $F$ in the given basis. Evaluation in the original real embedding gives precisely \eqref{eq:mix}, with distinct paired entries by injectivity. Lemma~\ref{lem:mix} proves sufficiency in~(i).
+
+\subsection{Constructing a host of radius one}
+Speyer \cite{Speyer} showed that an algebraic integer whose conjugates all have modulus less than two is an eigenvalue of a sum of two permutation matrices. This is the spectral realization underlying part~\textup{(ii)}. We adapt his lattice and stationary-weight construction to produce the four columns directly, with the antipodal and orthogonality conditions needed for the metric embedding.
+
+Suppose $\lambda=2a$ is an algebraic integer and all conjugates of $a$ have modulus less than one. In the same real product of embedding spaces, $\Lambda=\Z[\lambda]$ is a full lattice. Indeed, the powers from $1$ through $\lambda^{m-1}$ form an integral basis of this order, and their embedding matrix is invertible by the Vandermonde determinant. Use the Euclidean product norm. Multiplication by $a$ has operator norm $q<1$.
+
+For each $t\in\Lambda$ there are nonzero $x_t,y_t\in\Lambda$ such that
+\[
+        x_t+y_t=\lambda t,\qquad
+        \max(\|x_t-at\|,\|y_t-at\|)\le B
+\]
+with $B$ independent of $t$. To see this, take a lattice point within the covering radius of $at$, and consider that point and its translates by a fixed nonzero lattice vector and its negative. At most two of the three choices are forbidden for $x_t$, namely $0,\lambda t$. Set $y_t=\lambda t-x_t$.
+
+Take $T$ sufficiently large that the finite set $S=\{t\in\Lambda:0<\|t\|\le T\}$ is nonempty and $qT+B\le T$. Both $x_t,y_t$ belong to $S$ for every $t\in S$. On $S$ choose a stationary probability distribution for the transition that sends $t$ to either $x_t$ or $y_t$ with equal probability. A rational one exists since the stationary distributions form a nonempty rational polytope. Equivalently, restrict to a closed irreducible class and solve its rational stationary equations.
+
+Evaluate the lattice elements in the original real embedding. With the stationary weights take the rows
+\[
+                        (t,-t,x_t,y_t).
+\]
+Split each weight equally between the two orders of the last entries and also between the two overall signs. The first two columns now have the symmetrized stationary distribution, as do the last two by stationarity. After clearing denominators and dropping zero weights, the columns are permutations of one another. They satisfy \eqref{eq:aff}, with $l=-r\ne0$ and $(r-l)\cdot(u-d)=0$. Lemma~\ref{lem:columns} gives the required host of radius one and completes the proof of Theorem~\ref{th:kite}.
+
+\Needspace{8\baselineskip}
+\begin{example}[A six-coordinate host]
+At $a=1/3$ the following four vectors are permutations of the same list.
+\[
+\begin{array}{r@{\ =\ (}rrrrrr@{)}}
+r &3&-3& 1& 1&-1&-1\\
+l &-3& 3& 1& 1&-1&-1\\
+u &1&-1& 3&-1&-3& 1\\
+d &1&-1&-1& 3& 1&-3
+\end{array}
+\]
+They satisfy $3(u+d)=4r+2l$ and $(r-l)\cdot(u-d)=0$. Each has squared norm $22$, while $\|(r-l)/2\|^2=18$. Dividing by $\sqrt{18}$ gives a copy of $K_{1/3}$ in an orbit of $6!/(2!2!)=180$ points. The orbit has centroid zero since the entries sum to zero, so its circumradius is $\sqrt{11}/3$. Part~(ii) rules out radius one for any finite transitive host, since $2/3$ is not an algebraic integer.
+\end{example}
+
+\subsection{All possible radii}\label{sec:inf}
+The angle in \eqref{eq:chord} gives a construction between the two cases of Theorem~\ref{th:kite}. It determines precisely how much the circumradius must increase.
+\begin{proposition}\label{prop:inf}
+If $K_a$ has a finite transitive host, it has one of every radius $R_0>1$. Thus the possible radii form either $[1,\infty)$ or $(1,\infty)$, according to the unit-radius test. For a Gutkin angle the second alternative holds.
+\end{proposition}
+\begin{proof}
+Use finite lists of rows satisfying \eqref{eq:aff} with positive rational weights. Average over interchanging the last two entries and negating the entire row, keeping the total weight fixed. We use lists with equal first and second column distributions, hence with a common input measure and a common output measure. Call the latter minus the former the \emph{defect}. These are counting measures with the given weights. Write $\nu_x=(\delta_x+\delta_{-x})/2$.
+
+First construct fixed lists of defects $\pm(\delta_0-\nu_1)$. The row $(0,0,1,-1)$ gives $\nu_1-\delta_0$ after averaging. For the other sign, represent a copy in the given host by four permutation columns as in \S\ref{sec:perm}. Choose one row with unequal last entries, which exists because $U\ne D$. Apply the same scalar affine transformation to every entry in all four columns so that those two entries become $1,-1$. This preserves the permutations and \eqref{eq:aff}. Replace just these two entries by $0,0$. Their sum is unchanged, so \eqref{eq:aff} still holds. Give every original row unit weight and average as above. The sole change in the common output measure is $\delta_0-\nu_1$, as required. Scaling all entries of either fixed list by $x$ realizes the corresponding defect $\pm(\delta_0-\nu_x)$ with uniformly bounded weighted sum of squares for $|x|\le1$.
+
+Put $\theta=\arccos a$ and $t_j=\sin(j\theta)$. Take one unit of weight for each row
+\[
+ (t_j,-t_j,t_{j-1},t_{j+1}),\qquad 1\le j\le M,
+\]
+averaged as above. The sine recurrence gives \eqref{eq:aff}. The total defect telescopes to
+\[
+ \tfrac12(\delta_0+\nu_{t_{M+1}}-\nu_{t_1}-\nu_{t_M}).
+\]
+Add the modified host list scaled by $t_{M+1}$ and the elementary lists scaled by $t_1,t_M$, each with half its previous weight. These contributions cancel the displayed defect.
+
+Use weighted squared norms until denominators are cleared. The columns now have identical distributions and zero mean. Swapping the outputs negates the row contribution to $\langle r-l,u-d\rangle$, so this inner product vanishes. The midpoint $c=(r+l)/2$ vanishes on the sine rows, so $\|c\|^2=O_a(1)$ with the original host fixed. For $h=(r-l)/2$,
+\[
+ \|h\|^2\ge \sum_{j=1}^M\sin^2(j\theta)=M/2+O_a(1),
+\]
+by the geometric series since $e^{2i\theta}\ne1$. Clearing denominators multiplies both squared norms by the same factor. The permutation orbit has centroid zero. Lemma~\ref{lem:columns} gives a normalized host with squared radius $\|r\|^2/\|h\|^2=1+\|c\|^2/\|h\|^2$, which tends to one.
+
+Choose $M$ large enough that the resulting radius is below $R_0$. After clearing denominators append two rows $\pm(t,t,t,t)$. This preserves equality of the centered distributions, the affine relation and the norm of $h$, while increasing the squared radius by $2t^2/\|h\|^2$. Choosing $t$ accordingly gives $R_0$. The final assertion follows from Theorem~\ref{th:joint}, whose proof uses only Theorem~\ref{th:kite} from this section.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\section{Gutkin angles and a single Fourier harmonic}\label{sec:gutkin}
+\markboth{Constant-angle billiards}{}
+The two kites in Figure~\ref{fig:two} correspond to different angle conditions. We now prove the assertion in Theorem~\ref{th:joint} concerning billiard harmonics. Consider a smooth strictly convex planar billiard table with positive curvature. Suppose that every ray leaving the boundary at an angle $\delta$ to the positive tangent hits the boundary at the same angle to the next tangent. Reversing the direction exchanges $\delta$ and $\pi-\delta$. We exclude the right angle, where curves of constant width occur.
+
+\Needspace{6\baselineskip}
+\begin{theorem}\label{th:shape}
+Fix $0<\delta<\pi/2$. There is at most one integer $n>1$ satisfying
+\begin{equation}\label{eq:tan}
+                         \tan(n\delta)=n\tan\delta.
+\end{equation}
+If there is none, only discs have the stated property. Otherwise $n\ge4$ and the noncircular tables are exactly those with radius of curvature
+\[
+              \rho(t)=R(1+\lambda\cos(n(t-t_0))),
+              \qquad R>0,\quad 0<\lambda<1,
+\]
+where $t$ is the outward normal angle. Up to similarity, only $\lambda$ varies.
+\end{theorem}
+
+Gutkin \cite[Theorem 1 and Lemma 2]{G} proved the Fourier criterion. His Conjectures 1 and 2 express disjointness in polynomial and trigonometric form. Following his convention after Corollary~6, the polynomial assertion excludes $\pm1$. His conditional classification \cite[\S9]{G} also applies to capillary floating at contact angle $\pi-\delta$.
+
+Borisov, Filaseta, Lam and Trifonov \cite{B} studied the exceptional $p$-adic roots and proved irreducibility of the reduced polynomials for a density-one set of indices. Gutkin \cite[Proposition 7]{G} deduced disjointness for almost all pairs. Cyr \cite{C} excluded rational $\delta/\pi$. Bialy \cite{Bi} restated the conjecture. Ferreira and Ribas \cite{FR} proved that $\delta/(2\pi)$ is transcendental and Diophantine for each solution.
+
+Xie's earlier preprint \cite[Theorem~2.2 and Corollaries~8.7, 8.9]{Xie} gives the irreducibility result for every index $N\ge4$ and deduces disjointness and the geometric classification. His Lemma~2.3 gives a stronger factor evaluation than the divisibility $A^m\mid J$ used below for a proper factor. Here we compare two indices at the same exceptional conjugate to force $m-n\ge A^n$. The resulting direct proof requires no irreducibility theorem for the reduced polynomials.
+
+\subsection{The common-root obstruction}
+For $k\ge2$ let $g_k=\gcd(k-1,k+1)$, $a_k=(k-1)/g_k$, $b_k=(k+1)/g_k$ and
+\[
+          P_k(X)=a_k(X^{k+1}-1)-b_k(X^k-X).
+\]
+These are primitive versions of Gutkin's polynomials. For $z=e^{2it}$,
+\begin{align*}
+ \frac{g_kP_k(z)}{2i e^{i(k+1)t}}
+ &=(k-1)\sin((k+1)t)-(k+1)\sin((k-1)t)\\
+ &=2(k\cos(kt)\sin t-\sin(kt)\cos t).
+\end{align*}
+If $\cos(kt)=0$ and $0<t<\pi/2$, the last expression cannot vanish. Thus a root with $0<t<\pi/2$ is exactly a solution of \eqref{eq:tan} for index $k$.
+
+\Needspace{5\baselineskip}
+\begin{lemma}\label{lem:arch}
+All roots of $P_k$ have modulus one. The root $1$ has multiplicity three. The root $-1$ occurs only for odd $k$ and is then simple. Every other root has a primitive minimal polynomial with positive leading coefficient $A\ge2$ and degree $d\le k-2$.
+\end{lemma}
+\begin{proof}
+The value and first two derivatives vanish at $1$, while $P_k'''(1)=k(k^2-1)/g_k$. On $(0,\pi)$ the function $\sin(kt)/\sin t$ has $k-1$ distinct zeros. Its derivative vanishes between consecutive zeros, giving $k-2$ distinct roots $e^{2it}$ of $P_k$. This accounts for the entire degree. Substitution settles $-1$. In particular $k=2,3$ give no other roots.
+
+If a remaining root $z$ were integral, the identity
+$a_k(z^{k+1}-1)=b_k(z^k-z)$ and coprimality would make $(z^{k+1}-1)/b_k$ integral. Every complex image has modulus at most $2/b_k<1$ since $k\ge4$. Its norm forces it to vanish. Then $z^{k+1}=z^{k-1}=1$, impossible here. The degree bound follows on removing $(X-1)^3$.
+\end{proof}
+
+\Needspace{5\baselineskip}
+\begin{lemma}\label{lem:local}
+Let $F$ be the primitive minimal polynomial of a root other than $\pm1$, with leading coefficient $A>0$. For each prime $p\mid A$, there is exactly one root $y$ of $F$ in $\overline{\Q}_p$ with $v_p(y)<0$, where $v_p(p)=1$. For \emph{every} $k$ with $F\mid P_k$, this same root satisfies
+\begin{equation}\label{eq:val}
+        -v_p(y)=v_p(A)=v_p(a_k)=e,\qquad
+        v_p(b_k-a_k y)=(k-1)e.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $v=v_p$. For a primitive integral polynomial of leading coefficient $A$ the sum of $\max(0,-v(y))$ over its roots with multiplicity is $v(A)$. This follows by factoring into linear factors and using multiplicativity of the maximum $p$-adic coefficient norm. To see multiplicativity, normalize each factor to have maximum coefficient norm one and reduce modulo the maximal ideal. The product of the nonzero reductions is nonzero.
+
+Consequently there is at least one such $y$. Put $e=-v(y)>0$. The equation
+\[
+            b_k-a_k y=y^{-k}(b_k y-a_k)
+\]
+gives $v(b_k-a_k y)\ge(k-1)e>0$. Thus $p\mid a_k$, so $b_k$ is a unit and cancellation forces $v(a_k)=e$. Now $v(b_k y-a_k)=-e$, giving equality. Since $A\mid a_k$ by Gauss's lemma, the one term $e$ accounts for the entire sum $v(A)$. This also proves uniqueness.
+\end{proof}
+
+\subsection{Comparing two indices}
+\begin{proof}[Proof of Theorem~\ref{th:shape}]
+Suppose $P_n,P_m$ share a root other than $\pm1$, where $4\le n<m$. Its primitive minimal polynomial $F$ divides both, with $A,d$ as in Lemma~\ref{lem:arch}. For each $p\mid A$, use Lemma~\ref{lem:local} in the identity
+\[
+  a_m(b_n-a_ny)-a_n(b_m-a_my)=\frac{2(m-n)}{g_mg_n}.
+\]
+The valuations on the left are $ne$ and $me$, so the valuation of the right side is exactly $ne$. Hence $A^n$ divides the right side. If $A$ is odd we can cancel the factor two after clearing denominators. If $A$ is even then $a_n,a_m$ are even, so both indices are odd and $g_m=g_n=2$. In either case
+\begin{equation}\label{eq:gap}
+                           m-n\ge A^n\ge 2^n.
+\end{equation}
+
+Now consider the nonzero integer
+\[
+       J=a_m^d F(b_m/a_m)= A\prod_{F(z)=0}(b_m-a_m z).
+\]
+At $p\mid A$ the exceptional factor contributes $(m-1)e$ and all others are units. Thus $A^m\mid J$. Over $\C$, every factor has modulus at most $a_m+b_m\le2m$. Consequently
+\[
+                     2^{m-1}\le A^{m-1}\le (2m)^d\le(2m)^{n-2}.
+\]
+Set $L=\log_2 m$. By \eqref{eq:gap}, $L>n\ge4$. Taking logarithms yields
+\[
+    m-1\le (n-2)(1+L)<L^2-L-2<m-1,
+\]
+since $L^2\le2^L=m$ for $L\ge4$ (the ratio $2^L/L^2$ is increasing there). This proves disjointness and uniqueness.
+
+For completeness, write the boundary as $r(t)$ with $r'(t)=\rho(t)(-\sin t,\cos t)$. The chord from $r(t-\delta)$ to $r(t+\delta)$ must be parallel to the tangent at normal angle $t$. Its normal component vanishes precisely when
+\[
+                 \int_{-\delta}^{\delta}\rho(t+s)\sin s\,ds=0
+                 \qquad\text{for every }t .
+\]
+Its tangent component is positive because $\cos s>0$. Closure eliminates frequency one. For $k\ge2$ the Fourier multiplier vanishes exactly when
+$\sin((k-1)\delta)/(k-1)=\sin((k+1)\delta)/(k+1)$, equivalently \eqref{eq:tan} with index $k$. Only one positive frequency can survive. Positivity gives the asserted range of $\lambda$. Conversely each displayed radius has vanishing first harmonic, hence integrates to a closed strictly convex curve, and satisfies the chord condition. The ratio of the harmonic amplitude to the mean recovers $\lambda$.
+\end{proof}
+
+Equivalently, up to nonzero constants, the polynomial gcd for distinct indices $m,n>1$ is
+\[
+             \gcd(P_m,P_n)=(X-1)^3
+             \begin{cases}X+1&\text{if both indices are odd},\\1&\text{otherwise}.\end{cases}
+\]
+The corresponding derivatives of Chebyshev polynomials of the second kind, $U'_{m-1}$ and $U'_{n-1}$, have no common nonzero root, since $U_{k-1}(\cos t)=\sin(kt)/\sin t$.
+
+\subsection{A second derivation of the divisibilities}
+The same two bounds follow by considering the top two coefficients of an integral factorization. For each $k=n,m$ write $P_k=F G_k$ in $\Z[X]$, and let $c_k$ be the leading coefficient of $G_k$. Since $a_k=A c_k$, a prime dividing both $A$ and $c_k$ would divide the next coefficient $-b_k$ as well. Thus $\gcd(A,c_k)=1$.
+
+For a polynomial $H$ write $H^*(x,y)=y^{\deg H}H(x/y)$. Then
+\[
+ G_k^*(b_k,a_k)\equiv c_k b_k^{\deg G_k}\pmod A,\qquad
+ P_k^*(b_k,a_k)=a_k^k(b_k^2-a_k^2).
+\]
+The first integer is coprime to $A$, so $A^k$ divides $F^*(b_k,a_k)$. At $k=m$ this gives $A^m\mid J$. At $k=n$ it implies $A^n\mid P_m^*(b_n,a_n)$. Expanding the latter gives
+\[
+ b_n^m(a_m b_n-b_m a_n)+a_n^m(b_m b_n-a_m a_n).
+\]
+Since $A\mid a_n$, $m>n$ and $\gcd(A,b_n)=1$, the same power $A^n$ divides the first parenthesis. This is the determinant used to obtain \eqref{eq:gap}. The local proof additionally gives the individual valuations in \eqref{eq:val}, used for the exact denominator in Theorem~\ref{th:joint}.
+
+\subsection{Examples and their kites}
+For indices four and five, removing the trivial factors leaves
+\[
+     F_4(X)=3X^2+4X+3,\qquad F_5(X)=2X^2+X+2.
+\]
+In the first case $\cos(2\delta)=-2/3$, in the second $\cos(2\delta)=-1/4$. The integer $J$ used in the proof, evaluated at the original index, is $162=2\cdot3^4$ for $F_4$ and $32=2^5$ for $F_5$. The smallest positive integers $c$ giving integral $cf(a)$ in \eqref{eq:den} are $3$ and $2$, respectively. By Proposition~\ref{prop:inf} both kites embed at every radius greater than one.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.04]
+\foreach \k/\D/\xshiftv in {4/65.90515745/0,5/52.23875609/6.4}{
+\begin{scope}[shift={(\xshiftv,0)}]
+\begin{scope}[scale=1.95,declare function={
+hh(\t)=1+0.88/(1-\k*\k)*cos(\k*\t);
+dh(\t)=-0.88*\k/(1-\k*\k)*sin(\k*\t);
+xx(\t)=hh(\t)*cos(\t)-dh(\t)*sin(\t);
+yy(\t)=hh(\t)*sin(\t)+dh(\t)*cos(\t);}]
+\filldraw[fill=ink!4,draw=ink,line width=1.1pt] plot[domain=0:360,samples=181,variable=\t,smooth] ({xx(\t)},{yy(\t)}) -- cycle;
+\foreach \j in {0,...,6}{
+\pgfmathsetmacro{\a}{13+2*\j*\D}
+\pgfmathsetmacro{\b}{\a+2*\D}
+\draw[ink!45,line width=.58pt] ({xx(\a)},{yy(\a)}) -- ({xx(\b)},{yy(\b)});
+}
+\pgfmathsetmacro{\b}{13+2*\D}
+\draw[rust,line width=1.4pt,->] ({xx(13)},{yy(13)}) -- ({xx(\b)},{yy(\b)});
+\foreach \a in {13,\b}{
+\draw[rust,thin] ({xx(\a)+.28*sin(\a)},{yy(\a)-.28*cos(\a)})--({xx(\a)-.28*sin(\a)},{yy(\a)+.28*cos(\a)});
+\fill[rust] ({xx(\a)},{yy(\a)}) circle(1pt);}
+\end{scope}
+\node[ink] at (0,-2.45) {\ifnum\k=4 $n=4,\quad\tan\delta=\sqrt5$\else $n=5,\quad\tan\delta=\sqrt{5/3}$\fi};
+\end{scope}}
+\end{tikzpicture}
+\caption[Constant-angle billiards]{Seven successive chords of the two tables, with $R=1$, $\lambda=0.88$ and $t_0=0$. The first chord and the two endpoint tangents are highlighted. Each collision advances the normal angle by $2\delta$. For $h(t)=1+\lambda\cos(nt)/(1-n^2)$ we have $h+h''=\rho$. The boundary is $h(t)(\cos t,\sin t)+h'(t)(-\sin t,\cos t)$.}\label{fig:billiards}
+\end{figure}
+
+\Needspace{10\baselineskip}
+\section{Rational relations in the periodic Klein--Gordon chain}\label{sec:kg}
+\markboth{Lattice frequencies}{}
+We now turn to the parameters in Theorem~\ref{th:joint}\textup{(iv)}. Here the angle is a rational multiple of $\pi$ and the chord in \eqref{eq:chord} gives a linear mode frequency. The periodic equation $\ddot q_j=q_{j-1}-3q_j+q_{j+1}$, with $j$ taken modulo $N$, is the linearization at zero of the discrete Klein--Gordon chain with unit on-site and nearest-neighbour coefficients. Its Fourier modes have positive frequencies
+\begin{equation}\label{eq:omega}
+ \omega_k=\sqrt{1+4\sin^2(\pi k/N)}
+          =\sqrt{3-2\cos(2\pi k/N)},\qquad k\in\Z/N\Z.
+\end{equation}
+The equalities $\omega_j=\omega_k$ are exactly $j\equiv\pm k\pmod N$. The index $0$ denotes the spatially constant mode, with $\omega_0=1$.
+
+Christov \cite[Section 2, Assertion and Remark 2 after (17)]{Christov} asks whether $\omega_a+\omega_b=\omega_c+\omega_d$ forces equality of the two frequency pairs, up to the symmetry $k\mapsto -k$. The article reports numerical evidence and leaves the proof open. The literal tuple assertion is false without independent index reflections. For instance, at $N=8$ the tuple $(1,3,1,3)$ gives equality and has index sum zero modulo $8$, yet cannot be permuted into two opposite pairs. It is trivial at the level of frequencies.
+
+Pistone, Onorato and Chibbaro \cite[eqs.~(13)--(14) and discussion after (17)]{POC} describe the four-wave processes that persist for every value of the mass parameter $\mu$ in $\sqrt{\mu+4\sin^2(\pi k/N)}$. They also discuss extra resonances at particular masses. The distinction matters in the finite-chain analysis of Pistone et al.~\cite[Section 5.1]{PC}. We fix $\mu=1$ throughout.
+
+\Needspace{6\baselineskip}
+\begin{theorem}\label{th:kg}
+For $N\ge1$ put $I_N=\{0,1,\ldots,\lfloor N/2\rfloor\}$. The only rational relations among $(\omega_k)_{k\in I_N}$ are the multiples of
+\begin{equation}\label{eq:exception}
+                   \omega_{N/3}-2\omega_0=0
+\end{equation}
+when $3\mid N$. If $3\nmid N$ these frequencies are linearly independent over $\Q$.
+\end{theorem}
+
+\Needspace{5\baselineskip}
+\begin{corollary}\label{cor:equal}
+For any $r\ge1$, an equality $\sum_{j=1}^r\omega_{a_j}=\sum_{j=1}^r\omega_{b_j}$ holds if and only if, after reordering, $b_j\equiv\pm a_j\pmod N$ for each $j$, with independent signs. In particular all nonzero differences between distinct frequency values determine their ordered endpoints.
+\end{corollary}
+\begin{proof}
+Collect coefficients on $I_N$. Their sum is zero, whereas the coefficient sum in \eqref{eq:exception} is $-1$. Thus every collected coefficient vanishes. The assertion about differences follows by moving one term from each side to the other.
+\end{proof}
+
+\subsection{Sign changes and minimal relations}
+For a root of unity $u$ define
+\[
+             A(u)=3-u-u^{-1},\qquad x(u)=\sqrt{A(u)}>0.
+\]
+Each $A(u)$ is an algebraic integer with all conjugates in $[1,5]$. Each $x(u)$ is a frequency in \eqref{eq:omega} for a suitable period. We work with distinct values of $x$, choosing one of $u,u^{-1}$ for each.
+
+\Needspace{5\baselineskip}
+\begin{lemma}\label{lem:two}
+Two distinct such values have rational ratio only if the pair is $\{1,2\}$.
+\end{lemma}
+\begin{proof}
+Write $x(u)/x(w)=a/b$ in lowest terms with $a>b>0$. Then
+\[
+                  X=A(u)/a^2=A(w)/b^2
+\]
+is an algebraic integer by B\'ezout's identity for $a^2,b^2$. Every conjugate lies in $[1/b^2,5/a^2]$. If $a\ge3$, its norm is strictly between $0$ and $1$, which is impossible. Thus $a=2,b=1$. All conjugates of $X-1$ lie in $[0,1/4]$, so the norm vanishes and $X=1$.
+\end{proof}
+
+A rational relation with nonzero coefficients is \emph{minimal} if no nonempty proper subset of its support is rationally dependent. To prove Theorem~\ref{th:kg} it suffices to exclude every minimal relation on at least three distinct frequencies. Indeed, when $3\mid N$ one can first eliminate $\omega_{N/3}=2$ using \eqref{eq:exception}. In the remaining list a dependence would have a minimal support, and Lemma~\ref{lem:two} excludes a support of size two.
+
+Suppose henceforth that a minimal relation on at least three distinct values exists, indexed by a set $S$ of roots of unity. Use the smallest common period of the roots in this relation,
+\[
+ n=\operatorname{lcm}_{u\in S}\ord(u)=2^e m,\qquad m\ \text{odd},\qquad
+ K=\Q(\zeta_n),\qquad F=\Q(\zeta_m),
+\]
+where $\zeta_j=\exp(2\pi i/j)$. The choice of $n$ will control the primes that can ramify.
+
+\Needspace{5\baselineskip}
+\begin{lemma}[Sign changes]\label{lem:square}
+For all $u,w\in S$, the product $A(u)A(w)$ is a square in $K$.
+\end{lemma}
+\begin{proof}
+The field $L=K(x(u):u\in S)$ is a splitting field over $K$. Each $\sigma\in\Gal(L/K)$ changes some of the signs of the frequencies. Subtracting the transformed relation from the original gives a relation on just the entries whose signs changed. By minimality either all signs change or none do. Thus every $x(u)x(w)$ is fixed and belongs to $K$.
+\end{proof}
+
+\paragraph{Cyclotomic conventions.}
+We use the standard facts $\OO_{\Q(\zeta_d)}=\Z[\zeta_d]$ and that primes not dividing $d$ are unramified in $\Q(\zeta_d)$ \cite[Chapter 2]{W}. A square root in a number field of an algebraic integer is integral. All congruences are in the indicated ring of integers. Since $m$ is odd, $\OO_F/2\OO_F$ is a product of finite fields. In particular,
+\begin{equation}\label{eq:mod4}
+ D\equiv y^2\pmod 2,\quad D\text{ a square in } F
+       \quad\Longrightarrow\quad D\equiv y^2\pmod 4
+       \qquad(D,y\in\OO_F).
+\end{equation}
+Indeed a square root must equal $y$ modulo $2$ by injectivity of squaring, and $(y+2b)^2\equiv y^2\pmod4$. Reduction at any prime above $2$ is injective on roots of odd order in $F$, since $T^m-1$ remains separable. Thus $v+v^{-1}$ for $v^m=1$ reduces to $0$ exactly for $v=1$, and to $1$ exactly for $\ord(v)=3$. Equality of two such traces after reduction determines the roots up to inversion, by the quadratic equation for a root with given trace.
+
+\subsection{Periods with at most one factor of two}\label{sec:odd}
+Suppose $e\le1$, so $K=F$. Every $u\in S$ can be written uniquely as $v^2$ or $-v^2$ with $v^m=1$. Put $s=v+v^{-1}$. The two possibilities are
+\begin{equation}\label{eq:types}
+ A_+(s)=5-s^2\quad (u=v^2),\qquad
+ A_-(s)=1+s^2\quad (u=-v^2).
+\end{equation}
+Both reduce to $(1+s)^2$ modulo $2$. If $\ord(v)=3$, the two radicands are $4,2$ respectively. The radicand $2$ is impossible in our relation, since its valuation at any prime above $2$ is odd and every other distinct radicand has even valuation, contradicting Lemma~\ref{lem:square}. If $4$ occurs, every radicand is a square in $F$. By \eqref{eq:mod4} comparison with $(1+s)^2$ forces $s(s+1)=0$ for $A_+$ or $s=0$ for $A_-$ modulo $2$. The only possible frequencies are then $1,2,\sqrt5$, which cannot support a minimal relation of size at least three.
+
+Now every $1+s$ is invertible modulo $2$. Define, in $\OO_F/2\OO_F$,
+\[
+            \delta_+(s)=\frac{s}{1+s},\qquad
+            \delta_-(s)=\frac{s}{(1+s)^2}.
+\]
+For two entries $A_\epsilon(s)$ and $A_\eta(t)$, the product is a square by Lemma~\ref{lem:square}. Comparing it modulo $4$ with $(1+s)^2(1+t)^2$ gives
+\begin{equation}\label{eq:delta}
+                       \delta_\epsilon(s)=\delta_\eta(t).
+\end{equation}
+Indeed $(A_\epsilon(s)-(1+s)^2)/2$ reduces to $s(1+s)$ or $s$ respectively. Expand the product modulo $4$, divide the difference by $2$, then divide modulo $2$ by the invertible $(1+s)^2(1+t)^2$.
+
+There can be at most one distinct $+$ entry, since $s/(1+s)$ determines $s$ modulo $2$. Two distinct $-$ entries must satisfy $(s+t)(1+st)=0$ modulo $2$. The factor $s+t$ is nonzero at every prime over $2$, since otherwise the entries coincide. Hence $st=1$ modulo $2$, which also precludes a third distinct $-$ entry.
+
+\Needspace{5\baselineskip}
+\begin{lemma}\label{lem:five}
+Let $v,w\in F$ be roots of unity of odd order with $v\ne w^{\pm1}$. Suppose
+\[
+                 (v+v^{-1})(w+w^{-1})\equiv1\pmod{2\OO_F}.
+\]
+Then $v,w$ both have order five.
+\end{lemma}
+\begin{proof}
+Neither root is $1$. Set $a=vw$ and $b=v/w$. The five distinct roots
+\[
+                         1,\ a,\ a^{-1},\ b,\ b^{-1}
+\]
+sum to zero modulo $2$. Put $d=\operatorname{lcm}(\ord(a),\ord(b))$. The congruence holds already in $\Z[\zeta_d]$, since the sum divided by $2$ is integral and belongs to $\Q(\zeta_d)$.
+
+Take the largest prime $p\mid d$, and write $d=p^j h$ with $p\nmid h$. Group the terms by the exponent of $\xi=\zeta_{p^j}$ modulo $p$, writing their sum as
+$\sum_{\ell=0}^{p-1} C_\ell \xi^\ell$, with coefficients in $\Z[\zeta_{d/p}]$. At least two groups occur, since the term $1$ is present and some term has order divisible by $p^j$.
+
+For $j\ge2$, the degree of $\xi$ over $\Q(\zeta_{d/p})$ is $p$, so its powers through $p-1$ are an integral basis over $\Z[\zeta_{d/p}]$. Indeed adjoining $\xi$ gives the full ring $\Z[\zeta_d]$, and $\xi^p$ is in the base. Thus each $C_\ell$ vanishes modulo $2$. For $j=1$ the same reasoning gives a basis through $p-2$, with sole relation $1+\xi+\cdots+\xi^{p-1}=0$, so all $C_\ell$ are equal modulo $2$. If one group is empty they all vanish.
+
+A nonempty vanishing group needs at least three terms by injectivity of reduction on distinct odd-order roots. Two such groups cannot fit among five terms. Thus $j=1$ and every group occurs, so $p\le5$. If $p=3$, then $d=3$ by maximality of $p$, too small for five distinct terms. Hence $p=5$ and the groups are singletons. Their coefficients reduce to the coefficient $1$ of the zeroth group, so they are all $1$. Thus $a,b$ are fifth roots, and $v^2=ab$, $w^2=a/b$ give the claim.
+\end{proof}
+
+At least three entries require two $-$ entries and one $+$ entry. By Lemma~\ref{lem:five}, each $-$ trace satisfies $s^2+s+1=0$ modulo $2$ (divide the fifth cyclotomic equation by $v^2$). Hence $\delta_-(s)=1$, impossible for $\delta_+(t)$. This excludes $e\le1$.
+
+\subsection{Periods divisible by four}\label{sec:even}
+Let $e\ge2$, $z=\zeta_{2^e}$ and $r=2^{e-1}$. Call $u\in S$ \emph{maximal} if $2^e\mid\ord(u)$. There is at least one maximal root by the definition of $n$. We have $K=F(z)$ and
+\begin{equation}\label{eq:ring}
+ \OO_K/2\OO_K \simeq (\OO_F/2\OO_F)[Z]/(Z^r-1),\qquad z\longleftrightarrow Z.
+\end{equation}
+Indeed $z^r=-1$, the relative degree is $r$, and $\OO_K=\OO_F[z]$. Since $r$ is even, squaring a polynomial in \eqref{eq:ring} gives only even exponents, including after reduction to degree less than $r$.
+
+\Needspace{5\baselineskip}
+\begin{lemma}\label{lem:maximal}
+At most two distinct frequencies in the relation can come from maximal roots.
+\end{lemma}
+\begin{proof}
+Write $u=q z^a$ with $q^m=1$ and $a$ odd. The trace $u+u^{-1}$ has only odd exponents in \eqref{eq:ring}. For two maximal roots $u,w$ the odd part of the square $A(u)A(w)$ must vanish, giving
+\[
+                      u+u^{-1}\equiv w+w^{-1}\pmod2.
+\]
+If $e\ge3$, the two exponents $a,-a$ are distinct modulo $r$. The equality determines them up to interchange and determines their coefficients $q,q^{-1}$ by injectivity of reduction on odd-order roots. Thus $w=\pm u^{\pm1}$, since $z^r=-1$. For $e=2$ the sole odd coefficient is $q+q^{-1}$ modulo $2$, which determines $q$ up to inversion and gives the same conclusion. Only the two values $x(u),x(-u)$ can occur.
+\end{proof}
+
+We therefore have a maximal $u$ and a nonmaximal $w$. Set $A=A(u)$, $B=A(w)$, and take $h\in K$ with $h^2=AB$. Let $\tau$ be the involution sending $z$ to $-z$ over $F_0=F(z^2)$. Since $\tau u=-u$ and $\tau w=w$,
+\begin{equation}\label{eq:norm}
+         \left(\frac{h\,\tau h}{B}\right)^2
+         = A\,\tau A=7-u^2-u^{-2}\qquad\text{in }F_0.
+\end{equation}
+
+\Needspace{5\baselineskip}
+\begin{lemma}\label{lem:pure}
+Every maximal root in the relation has order exactly $2^e$.
+\end{lemma}
+\begin{proof}
+Let $c_0=3$ and $c_{j+1}=c_j^2-2$, so every $c_j\equiv3\pmod4$. From \eqref{eq:norm}, and then by taking consecutive relative norms, we get
+\[
+    c_j-u^{2^j}-u^{-2^j}
+             \quad\text{a square in }F(z^{2^j}),\qquad 1\le j\le e-1 .
+\]
+In each step the quadratic involution negates $u^{2^j}$, giving precisely the recursion for $c_j$. At the last step $u^{2^{e-1}}=-q$ for an odd-order root $q\in F$. Write $q=v^2$ with $v$ of odd order and $s=v+v^{-1}$. The resulting square in $F$ is
+\[
+                 c_{e-1}+q+q^{-1}=c_{e-1}-2+s^2
+                       \equiv 1+s^2\pmod4.
+\]
+By \eqref{eq:mod4} this is congruent to $(1+s)^2$ modulo $4$. Hence $s=0$ modulo $2$, so $v=1$. The odd part of the order of $u$ is therefore trivial.
+\end{proof}
+
+\subsubsection{The case \texorpdfstring{$e\ge3$}{e at least 3}}
+For each nonmaximal $w$, its $B$ has only even exponents in \eqref{eq:ring}. Since $AB$ is a square, its odd part gives
+\[
+                              B(u+u^{-1})=0\pmod2.
+\]
+Here $u+u^{-1}$ is nonzero in \eqref{eq:ring}, by the two distinct exponents in the proof of Lemma~\ref{lem:maximal}. Thus $B$ is a nonunit modulo $2$ and vanishes at some prime over $2$. In the residue field $z$ becomes $1$, so the odd-order component $b$ of $w$ satisfies $1+b+b^{-1}=0$ there. It follows that $\ord(b)=3$. By Lemma~\ref{lem:pure} all maximal roots have pure power-of-two order. Thus $m=3$ and $K$ is unramified outside $2,3$.
+
+On the other hand, put $H=7-u^2-u^{-2}$ and $E=\Q(u^2+u^{-2})$. Since $u^2$ has order $2^{e-1}$,
+\begin{equation}\label{eq:norm2}
+                         \N_{E/\Q}(H)=c_{e-2}.
+\end{equation}
+Indeed successive norms in the real cyclotomic tower replace $c-v-v^{-1}$ by $c^2-2-v^2-v^{-2}$ as the order of $v$ drops from $2^j$ to $2^{j-1}$ for $j\ge3$. The involution sends the trace to its negative and the field degree drops from $2^{j-2}$ to $2^{j-3}$. The tower ends at $\ord(v)=4$, where the trace is zero. For $e=3$ this simply reads $H=7$.
+
+Now $c_{e-2}>0$ is $3$ modulo $4$ and prime to $3$, since $c_1=7$ and the recurrence keeps the subsequent terms nonzero modulo $3$. It has a prime divisor $p>3$ to an odd power. By \eqref{eq:norm2}, $H$ has odd valuation at some prime of $E$ over $p$. This valuation stays odd in $K$, since $p$ is unramified there. This contradicts \eqref{eq:norm}.
+
+\subsubsection{The case \texorpdfstring{$e=2$}{e equal to 2}}
+The unique maximal representative in $S$ is $i$ or $-i$, giving $\sqrt3$. For every nonmaximal $w$, $B=A(w)$ lies in $F$ and $3B$ is a square in $F(i)$. Writing a square root as $b+ci$ with $b,c\in F$ gives $bc=0$. Hence one of $3B,-3B$ is a square in $F$.
+
+Use \eqref{eq:types} for $B$. Since $3\equiv-1\pmod4$, one of $B,-B$ must be congruent to $(1+s)^2$ modulo $4$ by \eqref{eq:mod4}. The four differences, divided by $2$ and reduced modulo $2$, are
+\[
+\begin{array}{c|cc}
+ & (B-(1+s)^2)/2 & (-B-(1+s)^2)/2\\\hline
+ B=5-s^2 & s(s+1)& 1+s \\
+ B=1+s^2 & s & 1+s+s^2 .
+\end{array}
+\]
+For $s=0$ or $1$ in a residue field, $v$ has order $1$ or $3$, respectively. For $1+s+s^2=0$ it has order $5$, as follows by multiplying by $v^2$ and using injectivity of reduction. Order five occurs only in the second row, which excludes $s=1$ modulo two. Consequently the nonmaximal frequencies belong to
+\[
+               \left\{1,2,\sqrt5,
+                \sqrt{(5+\sqrt5)/2},\sqrt{(5-\sqrt5)/2}\right\}.
+\]
+These all lie in $\Q(\zeta_{20})$, since the last two are $2\sin(2\pi/5)$ and $2\sin(\pi/5)$. The field cannot contain $\sqrt3$, since it is unramified at $3$ whereas $\Q(\sqrt3)$ ramifies there. Thus the maximal frequency cannot be a rational linear combination of the others. This last contradiction proves Theorem~\ref{th:kg}.
+
+\subsection{Consequences for finite chains}
+For the four-wave condition one often imposes conservation of wave number modulo $N$ in addition to frequency equality. The two conditions together give the following list.
+\Needspace{5\baselineskip}
+\begin{corollary}\label{cor:momentum}
+Suppose $a+b\equiv c+d\pmod N$ and $\omega_a+\omega_b=\omega_c+\omega_d$. Either $\{a,b\}=\{c,d\}$ as multisets modulo $N$, or $N$ is even and, after swapping $c,d$ if necessary,
+\[
+              (c,d)\equiv(-a,-b)\pmod N,\qquad
+              a+b\equiv N/2\pmod N .
+\]
+Both types satisfy the two conditions.
+\end{corollary}
+\begin{proof}
+Corollary~\ref{cor:equal} gives $c\equiv\pm a$ and $d\equiv\pm b$ after reordering. With only one minus sign, the corresponding index must equal its negative. With two minus signs we obtain $2(a+b)\equiv0$. If $a+b\equiv0$, negation interchanges the two indices. The only other possibility is the stated even-period case. The converse follows directly.
+\end{proof}
+The second family includes the pairing-off processes of \cite[eq.~(5.3)]{PC}. They can change mode indices while preserving the frequency multiset. The two families overlap at $\{0,N/2\}$ for even $N$. The other fourth-order pattern, one frequency against three, is impossible since $\sqrt5<3$.
+
+For an equality of $r$ frequencies against $s$ with $r>s$, Theorem~\ref{th:kg} forces $3\mid N$. After cancelling equal frequencies across the two sides, the longer side consists of $2(r-s)$ copies of $\omega_0$ and the shorter of $r-s$ copies of $\omega_{N/3}$. Indeed the coefficient sum on the left minus the right is $r-s$, which fixes the multiple of \eqref{eq:exception}. For instance a four-against-two resonance with wave-number conservation must therefore have the four zero modes against $N/3$ and $-N/3$. This is an identity among linear frequencies. The presence of an actual interaction also requires a nonvanishing coupling coefficient.
+
+\subsection{A separation bound for unequal sums}
+Consider a difference of two equally long sums with distinct frequency multisets. After collecting terms write it as $S=\sum_{j=1}^s c_j x_j$, where the $x_j$ are distinct frequencies, all $c_j$ are nonzero integers and $\sum c_j=0$. In particular $s\ge2$. Put $T=\Q(\zeta_N+\zeta_N^{-1})$ and $D=2^{s-1}[T:\Q]$. Then
+\[
+             |S|\ \ge\ \left(\frac{5D}{D-1}\sum_{j=1}^s c_j^2\right)^{-(D-1)/2}.
+\]
+Indeed, form the product of $\sum_j\epsilon_j c_j x_j$ over all sign patterns with $\epsilon_1=1$. No factor vanishes. Otherwise Theorem~\ref{th:kg} would force two coefficients with absolute values in ratio $2:1$, impossible with zero coefficient sum on that support. The product is an integer polynomial in the $x_j^2$ by invariance under each sign change, including the first since $2^{s-1}$ is even. Its norm from $T$ is a nonzero integer. At each embedding take the positive square roots of the images of $x_j^2$. Averaging squares over the signs cancels cross terms, giving at most $5\sum_j c_j^2$. Hence the $D$ factors in the norm include $S$ and have total squared magnitude at most $5D\sum_j c_j^2$. Applying arithmetic--geometric mean to the other $D-1$ squares gives the bound. This estimate is coarse and makes no prediction of a thermalization time.
+
+\subsection{What the chord detects}\label{sec:limits}
+Let $\mathcal L$ be the additive group generated by all the frequencies in \eqref{eq:omega}, allowing every period. The results give the following test for the chord of \S\ref{sec:intro}. For $a\in\ka$,
+\[
+    K_a\text{ has a unit-radius host}
+      \quad\Longleftrightarrow\quad f(a)\in\mathcal L .
+\]
+Indeed, each generator is an algebraic integer, so membership implies integrality. Conversely, by Theorem~\ref{th:joint}, integrality makes $f(a)$ a single generator. In fact the distinct frequencies other than $2$ form a $\Z$-basis of $\mathcal L$. The relation $2=2\omega_0$ allows us to omit $2$, and any dependence would use finitely many periods and contradict Theorem~\ref{th:kg} at a common multiple.
+
+Both restrictions in this test matter. Replacing integer coefficients by rational coefficients would admit $a=3/8$, since $f(a)=3/2$ but $2a=3/4$. Dropping the requirement $a\in\ka$ would lose the cubic kite of \S\ref{sec:checks}. For that example $2a$ is the real root of $X^3+X-1$, whose other two roots have modulus $1/\sqrt{2a}<2$ since $2a>1/2$. Thus the kite has a unit-radius host by Theorem~\ref{th:kite}. But $f(a)^2$ has nonreal conjugates, whereas every element of $\mathcal L$ is totally real, since all conjugates of every radicand in \eqref{eq:omega} are positive.
+
+\clearpage
+\section{Transitive polytopes and centered quadrics}\label{sec:poly}
+\markboth{Homogeneous polytopes}{}
+The preceding constructions allowed the choice of a transitive host. We now prescribe a family of orbits in which all kites are excluded by convexity. A full-dimensional Euclidean polytope is \emph{homogeneous} if its isometry group acts transitively on its vertices. Their barycenter is fixed by every isometry and is the center of the circumsphere. The polytope is \emph{almost perfect} if the only quadric through its vertices symmetric about this center is the circumsphere.
+
+Berestovski\u{\i} and Nikonorov \cite[Proposition~5]{BN} show that a reducible vertex-transitive subgroup obstructs almost perfection. Indeed, the squared length of the projection onto a proper nonzero invariant subspace is constant on the vertices, so one can vary the defining form of the sphere. Their Question~2 asks whether this is the only obstruction in dimensions at least three. We give an infinite family of counterexamples.
+
+Fix a prime $p\ge7$ and set $n=p+3$. Let $\Omega=\{1,\ldots,n\}$ and let $E$ be the Euclidean space with orthonormal basis $e_{ij}=e_{ji}$ indexed by unordered pairs of distinct elements of $\Omega$. Define
+\[
+  (Mw)_i=\sum_{j\ne i} w_{ij},\qquad W=\ker(M:E\longrightarrow\R^n).
+\]
+The matrix $MM^{\mathsf T}=(n-2)I+J$, with $J$ the all-ones matrix, is invertible. Thus $W$ has dimension $\binom n2-n=n(n-3)/2$. Write $\pi$ for orthogonal projection onto $W$. For each four-element subset $S$ of $\Omega$ put
+\[
+  c_S=\sum_{\{i,j\}\subset S} e_{ij},\qquad v_S=\pi c_S,\qquad
+  P_n=\operatorname{conv}\{v_S: |S|=4\}.
+\]
+\Needspace{6\baselineskip}
+\begin{theorem}\label{th:poly}
+The polytope $P_n$ is full-dimensional in $W$ and homogeneous, with $\binom n4$ vertices. Every pair of vertices spans an exposed edge, so no four distinct vertices are coplanar. Every vertex-transitive subgroup of its isometry group acts irreducibly on $W$, yet $P_n$ fails to be almost perfect.
+\end{theorem}
+The argument compares two actions of the same finite group. Inner products recover an intersection relation on the four-sets. The resulting constraints on subgroups determine the orbits on ordered pairs of two-sets. This use of orbit structure requires no field automorphisms.
+
+For $p=7$ the dimension is $35$, so the space of quadratic forms has dimension $630$. Evaluation at $210$ vertices must have a nonzero kernel. Section~\ref{sec:quadric} gives one explicit form in the kernel for every member of the family.
+
+\subsection{Recovering the symmetry group}
+For $t=|S\cap T|$, the identities $Mc_S=3\mathbf 1_S$ and
+\[
+ \pi=I-M^{\mathsf T}(MM^{\mathsf T})^{-1}M,\qquad
+ (MM^{\mathsf T})^{-1}=\frac1{n-2}\left(I-\frac{J}{2(n-1)}\right)
+\]
+give
+\begin{equation}\label{gram}
+ \langle v_S,v_T\rangle=g(t)
+ =\binom t2-\frac{9t}{n-2}+\frac{72}{(n-1)(n-2)}.
+\end{equation}
+The successive differences $g(t+1)-g(t)=t-9/(n-2)$ increase strictly. Since $g(4)-g(0)=6-36/(n-2)>0$, the unique maximum occurs at $4$. Hence all $v_S$ are distinct and exposed by their own inner products. They have the same positive squared norm $g(4)$ and average zero, since $\sum_S c_S$ is a constant vector in the image of $M^{\mathsf T}$.
+
+To see that they span $W$, suppose $w\in W$ is perpendicular to every $v_S$. Then $\sum_{\{i,j\}\subset S}w_{ij}=0$ for each $S$. Comparing two four-sets with a common triple $T$ gives
+\[
+ \sum_{k\in T}(w_{ik}-w_{jk})=0\qquad(i,j\notin T).
+\]
+For fixed $i\ne j$, exchanging one member of $T$ shows that $w_{ik}-w_{jk}$ is constant over all $k\ne i,j$. The triple sum makes this constant zero. Thus all entries of $w$ are equal and the row sums force $w=0$. Since the barycenter is zero, the affine hull is $W$.
+
+Permutations of $\Omega$ commute with projection in the induced action on $E$, so the group $\Sym_n$ acts transitively on the vertices. Conversely, any isometry preserving $P_n$ fixes zero and therefore preserves \eqref{gram}. The value $g(3)$ distinguishes intersection size three. Indeed,
+\[
+ g(3)-g(2)=2-\frac9{n-2},\quad
+ g(3)-g(1)=3-\frac{18}{n-2},\quad
+ g(3)-g(0)=3-\frac{27}{n-2}.
+\]
+The first two are positive and the last vanishes only at $n=11$, impossible since $p$ is prime.
+
+It follows that each isometry acts by an automorphism of the Johnson graph $J(n,4)$ on four-sets meeting in three points. Its automorphism group is $\Sym_n$ by \cite{RD}. We recall the argument. In $J(n,k)$, $2\le k\le4$, adjacent sets are $U\cup\{i\}$ and $U\cup\{j\}$ with $|U|=k-1$. Any common neighbor either contains $U$ or lies in $U\cup\{i,j\}$. A member of the first type outside this union cannot be adjacent to one missing an element of $U$. Thus the largest cliques are precisely the stars consisting of all sets containing a fixed $(k-1)$-set, since $n-k+1>k+1$. Two distinct stars intersect exactly when their labels are adjacent in $J(n,k-1)$. The induced action on stars determines the action on vertices, each vertex being determined by the stars containing it. Descending to singletons proves the claim. Since our vertices span $W$, the full isometry group is exactly the induced $\Sym_n$.
+
+\subsection{Every pair spans an exposed edge}\label{sec:edge}
+The same Gram matrix tells us which small configurations are impossible in these orbits. Put $q=9/(n-2)$ and $g_0(t)=g(t)-g(0)=\binom t2-qt$. We claim
+\[
+ g_0(4)+\min_{0\le t<4}g_0(t)-2\max_{0\le t<4}g_0(t)
+ =\begin{cases}1/4& n=10,\\ q&n\ge14,\end{cases}
+\]
+where the extrema are over integers. For $n=10$ the four off-diagonal values are $0,-9/8,-5/4,-3/8$. For $n\ge14$ the minimum is $-q$ and the maximum is $3-3q$. These exhaust the family.
+
+For distinct four-sets $S,T$, the functional $w\mapsto\langle v_S+v_T,w\rangle$ takes the same value $g(4)+g(|S\cap T|)$ at both endpoints. At every other vertex it takes at most $2\max_{0\le t<4}g(t)$, strictly smaller by the displayed bound. Thus the segment is an exposed edge. Any four distinct coplanar vertices would form a convex quadrilateral, since each is extreme. Its diagonals intersect in their interiors, which is impossible for distinct exposed edges. In particular none of these vertex sets contains a copy of any $K_a$, at any scale.
+
+\subsection{Every transitive subgroup acts irreducibly}
+Let $H\le\Sym_n$ be transitive on the four-sets. Its order is divisible by $\binom{p+3}4$, hence by $p$. Cauchy's theorem gives an element of order $p$, necessarily a single $p$-cycle since $n<2p$. Its three fixed points form the unique invariant triple $T_0$.
+
+For any $H$-orbit $\mathcal O$ of triples, every four-set contains the same number $a$ of members of $\mathcal O$. Counting inclusions gives
+\[
+ 1\le a\le4,\qquad
+ (n-3)|\mathcal O|=a\binom n4,\qquad 4|\mathcal O|=a\binom n3.
+\]
+Since $\binom{p+3}3\equiv1\pmod p$, the orbit size is prime to $p$. The $p$-cycle must fix a member of $\mathcal O$, so $T_0$ belongs to every orbit. There is just one orbit.
+
+Conjugating the cycle now gives, for each triple, a cycle transitive on its complement and fixing it pointwise. Thus the pointwise stabilizer of any set of at most three points is transitive on the remaining points. Indeed, extend the fixed set to a triple avoiding any two points one wishes to match. Matching successive entries of ordered quadruples proves that $H$ is four-transitive.
+
+Consequently the ordered pairs of basis labels in $E$ have just three $H$-orbits, distinguished by intersection size $0,1,2$. A matrix commutes with $H$ exactly when its entries are constant on these orbits, so the space of commuting matrices has dimension three. There are already three nonzero orthogonal invariant summands
+\[
+ E=\R\mathbf 1_E\ \oplus\ M^{\mathsf T}(\mathbf 1_{\Omega}^{\perp})\ \oplus\ W .
+\]
+Their orthogonal projections commute with $H$ and are linearly independent. Splitting $W$ into two nonzero invariant summands would yield four such projections, a contradiction.
+
+The irreducibility argument above uses no classification of finite simple groups. One can also identify $H$ exactly. Four-transitivity on $\Omega$ implies primitivity, and the $p$-cycle fixes three points. Jordan's prime-cycle theorem \cite[Theorem~1.1]{Jones} gives $\mathfrak A_n\le H$. Hence the only possibilities are $\mathfrak A_n$ and $\Sym_n$, and both act transitively on the four-sets.
+
+\subsection{A centered ellipsoid through all the vertices}\label{sec:quadric}
+Use the four ordered pairs $A=(1,2)$, $B=(3,4)$, $C=(5,6)$, $D=(7,8)$. For distinct pairs $X=(i,j)$ and $Y=(k,l)$ from this list put
+\[
+ h_{XY}=e_{ik}-e_{il}-e_{jk}+e_{jl},\qquad L_{XY}(w)=\langle h_{XY},w\rangle .
+\]
+The row sums of $h_{XY}$ vanish, so $L_{XY}(v_S)=L_{XY}(c_S)=(s_i-s_j)(s_k-s_l)$ for $s=\mathbf 1_S$. Hence the quadratic form
+\[
+ Q=L_{AB}L_{CD}-L_{AC}L_{BD}
+\]
+vanishes at every vertex. It takes the value $16$ at $h_{AB}+h_{CD}\in W$. The four vectors occurring in $Q$ are orthogonal with norm two, so $|Q(w)|\le 2\|w\|^2$ by $2|xy|\le x^2+y^2$. Thus $\|w\|^2+Q(w)/4=g(4)$ is a nonspherical centered ellipsoid through the vertices, proving Theorem~\ref{th:poly}.
+
+\clearpage
+\section{Exact checks and scope}\label{sec:checks}
+\markboth{Exact checks}{}
+The proofs above work for arbitrary admissible parameters. The programs use exact arithmetic. The table includes the optional product test. A separate irreducibility check follows.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Problem & Input & Quantity checked\\\midrule
+Kites & $a=1/3$ and a real cubic & 180-point orbit and 24-coordinate copy\\
+Host radii & $a=1/3$ & Column counts and normalized radius\\
+Gutkin & $2\le n<m\le1000$ & 498,501 polynomial pairs\\
+Klein--Gordon & $1\le N\le600$ & Rational rank after removing duplicates\\
+Polytopes & $n=10,14,16$ & Ranks $35,77,104$ and the quadric\\
+\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{Transitive embeddings.}
+The first example is the six-coordinate orbit of \S\ref{sec:kite}. For the second, take $t$ to be the real root of $t^3+t=1$, and put $a=t/2$. In the basis $1,t,t^2$, use the following six triples $(s,x,y)$ with $x+y=ts$, where $h=t-1$ and $j=t^2-t$.
+
+\[
+ (1,1,h),\quad (t,t,j)\ \text{twice},\quad(t^2,1,-t),\quad
+ (h,t^2,-t),\quad (j,-h,-t^2).
+\]
+Each gives the row $(s,-s,x,y)$, its output swap and both negatives. All four columns are permutations with squared norm $8(t+t^2)$. The test of Proposition~\ref{prop:inf} uses the rational recurrence $t_j=\sin(j\theta)/\sin\theta$ for $\cos\theta=1/3$. It checks equal multiplicities, orthogonality, the approach to radius one and the exact adjustment of the radius.
+
+\paragraph{Billiards.}
+Strip $(X-1)^3(X+1)^{k\bmod2}$ from $P_k$ to obtain $R_k$. Through index $128$, pairwise gcds are constant for $7{,}981$ pairs modulo $257$ and the other $20$ modulo $263$. Through index $1000$, the C++ check verifies
+$\gcd(R_n,\prod_{n<m\le1000} P_m)=1$ modulo $2^{31}-1$ for each $2\le n<1000$. Products may be reduced modulo $P_n$ since $R_n\mid P_n$. Each test prime exceeds the leading coefficients in its range, so a common primitive factor would retain its degree.
+
+\paragraph{Lattice frequencies.}
+Remove the frequency $2$ when present. Lemmas~\ref{lem:two} and~\ref{lem:square} give a finite test independent of the general case analysis. For each group of indices divide them and the period by their common divisor, giving a reduced period $n$. At a prime $p\equiv1\pmod n$ with $p$ odd, choose an element $z$ of order $n$ in $\mathbf F_p$. Reduction by $\zeta_n\mapsto z$ sends integral squares to squares. If no radicand vanishes, group indices by the quadratic character of $3-z^k-z^{-k}$. A minimal dependence cannot cross the partition. A square in a smaller cyclotomic field is still a square in this one. Recurse until every group has at most two members. The two-frequency lemma then applies. Failure to find such a partition would be inconclusive.
+
+The order-$17$ check illustrates the ideal in Lemma~\ref{lem:five}. Put $v=\zeta_{17}$ and $w=v^4$. Clearing $v^5$ in the trace congruence gives $H=X^{10}+X^8+X^5+X^2+1$ over $\mathbf F_2$. One finds
+\[
+ \gcd(H,\Phi_{17})=X^8+X^7+X^6+X^4+X^2+X+1.
+\]
+This proper factor makes the congruence true in one residue field while it fails modulo the full ideal $2\OO_F$.
+
+\paragraph{Polytopes.}
+Clearing denominators in the projected coordinates gives integer matrices. Modular rank supplies the lower bound, and the row constraints give the matching upper bound. The checks evaluate the vanishing form on every vertex, test the exposing gap, and for $n=10$ verify all $44{,}100$ Gram entries.
+
+\clearpage
+\subsection{A finite irreducibility certificate for the billiard polynomials}
+We check the indices $4\le N\le1000$ using factor evaluations as in Xie \cite[Lemmas 2.3--2.4]{Xie}. We derive all the tests below. The general disjointness proof does not use this computation.
+
+Set $e=N\bmod 2$, $L=a_N$, $M=b_N$, $D=(N-2-e)/2$ and $W=(L+M)^2$. Write
+\[
+ R=\frac{P_N}{(X-1)^3(X+1)^e},\qquad
+ U=R(-1)=\begin{cases}N/2&e=0,\\ LM/2&e=1,\end{cases}\qquad
+ E=\begin{cases}N/2&e=0,\\ 1&e=1.\end{cases}
+\]
+Evaluation at $-1$ uses $P'_N(-1)$ for odd $N$. For a polynomial $F$ put $T_F=L^{\deg F}F(M/L)$. Cancellation of the top two terms gives
+\[
+ T_R=L^N (M+L)^{1-e}/(M-L)^2=L^N E,\qquad \gcd(E,L)=1.
+\]
+In particular $v_q(T_R)=Nv_q(L)$ for every prime $q\mid L$.
+
+Suppose $R=FG$ is a proper integral factorization with positive leading coefficients $a\le b$. Both exceed one by Lemma~\ref{lem:arch}. We have $ab=L$ and $\gcd(a,b)=1$, since a common prime would divide the two top coefficients of $P_N$. The roots of each factor occur in nonreal conjugate pairs of product one. Thus both factors are reciprocal of degrees $2d$ and $2(D-d)$, with $1\le d<D$. The positive integers $u=F(-1)$ and $v=G(-1)$ satisfy $uv=U$.
+
+For $q\mid a$ prime we have $T_G\equiv bM^{2(D-d)}\not\equiv0\pmod q$, and likewise with the factors interchanged. Allocating the prime powers of $L^N$ therefore gives
+\[
+ T_F=a^N s,\qquad T_G=b^N t,\qquad st=E,\qquad s,t\in\Z_{>0}.
+\]
+Differentiating $F(X)=X^{2d}F(1/X)$ gives $F'(-1)=-du$. Hence $(X+1)^2$ divides $F(X)-u(-X)^d$ in $\Z[X]$. Evaluating at $M/L$ and clearing denominators gives the first test below. Retaining only the constant term of $F$ modulo $M$ gives the second, since $\gcd(a,M)=1$.
+\[
+ u\equiv a^N s(-LM)^{-d}\pmod W,\qquad a^{N-1}s\equiv L^{2d}\pmod M.
+\]
+Here $\gcd(LM,W)=1$ and $1\le u,v\le U<W$, so the first residue determines $u$ exactly. Finally each conjugate pair $z,\bar z$ of roots of $F$ contributes
+\[
+ |M-Lz|^2=(M-L)^2+LM|1-z|^2>LM|1-z|^2.
+\]
+Multiplying gives $a^N s>(LM)^d F(1)\ge(LM)^d$. All three tests apply to $G$ with $(a,d,s,u)$ replaced by $(b,D-d,t,v)$.
+
+The program \texttt{check\_factors.py} enumerates the $897{,}791$ tuples $(N,a,d,s)$ with the stated range, degree and divisor conditions. Of these, $8{,}501$ satisfy $uv=U$ using the first residues. Just $21$ pass both tests modulo $M$, and none satisfies both strict size bounds. This certifies irreducibility throughout the stated finite range by Gauss's lemma.
+
+\paragraph{Research and preparation.}
+This paper combines four research drafts. OpenAI ChatGPT and Codex agents contributed to the mathematical ideas, proofs, literature searches, writing, figures and verification code. Separate AI reviews tested the arguments. The paper has not undergone independent human peer review.
+
+\clearpage\markboth{References}{}\pdfbookmark[1]{References}{refs}\begingroup\small\setlength{\parskip}{0pt}\raggedright
+\begin{thebibliography}{99}\setlength{\itemsep}{1.8pt}
+\bibitem{BN} V. N. Berestovski\u{\i} and Yu. G. Nikonorov.
+Perfect and almost perfect homogeneous polytopes.
+\emph{J. Math. Sci.} \textbf{271} (2023), 762--777.
+\doi{10.1007/s10958-023-06765-8}. \arx{2304.12211}.
+\bibitem{Bi} M. Bialy. Billiard characterization of spheres. \emph{Math. Ann.} \textbf{374} (2019), 1353--1370. \doi{10.1007/s00208-019-01831-6}.
+\bibitem{B} A. Borisov, M. Filaseta, T. Y. Lam and O. Trifonov. Classes of polynomials having only one non-cyclotomic irreducible factor. \emph{Acta Arith.} \textbf{90} (1999), 121--153. \doi{10.4064/aa-90-2-121-153}.
+\bibitem{Christov} O. Christov.
+Near-integrability of periodic Klein--Gordon lattices.
+\emph{Symmetry} \textbf{11} (2019), 475.
+\doi{10.3390/sym11040475}. See also \arx{1902.03903}, Remark 2 following (2.11).
+\bibitem{C} V. Cyr. A number theoretic question arising in the geometry of plane curves and in billiard dynamics. \emph{Proc. Amer. Math. Soc.} \textbf{140} (2012), 3035--3040. \doi{10.1090/S0002-9939-2012-11258-4}.
+\bibitem{E} S. Eberhard. Almost all sets of $d+2$ points on the $(d-1)$-sphere are not subtransitive. \emph{Mathematika} \textbf{59} (2013), 267--268. \doi{10.1112/S0025579313000053}.
+\bibitem{FR} G. C. G. Ferreira and S. Ribas. Arithmetic properties of arguments of algebraic numbers on the unit circle. \arx{2602.23597} (2026).
+\bibitem{G} E. Gutkin. Capillary floating and the billiard ball problem. \emph{J. Math. Fluid Mech.} \textbf{14} (2012), 363--382. \doi{10.1007/s00021-011-0071-0}. Numbering follows \arx{1012.2448}.
+\bibitem{Jones} G. A. Jones. Primitive permutation groups containing a cycle. \emph{Bull. Aust. Math. Soc.} \textbf{89} (2014), 159--165. \doi{10.1017/S000497271300049X}. \arx{1209.5169}.
+\bibitem{LRW} I. Leader, P. A. Russell and M. Walters. Transitive sets and cyclic quadrilaterals. \emph{J. Combin.} \textbf{2} (2011), 457--462. \doi{10.4310/JOC.2011.v2.n3.a6}.
+\bibitem{OAI} OpenAI. A classification of finite Euclidean Ramsey configurations. \href{https://github.com/openai/math/blob/main/preprints/A-classification-of-finite-Euclidean-Ramsey-configurations-September-23-2026/paper.pdf}{OpenAI Math Release, result 172} (23 September 2026).
+\bibitem{P1} D. P\'alv\"olgyi. A nearcircumsphere-Ramsey theorem for solvable transitive configurations. Preprint (2026), \arx{2608.10865}.
+\bibitem{P2} D. P\'alv\"olgyi. Transitive sets and Graham's radius conjecture. \href{https://hexagonmath.org/pdf/2611.00890v1}{Hexagon 2611.00890} (22 November 2026).
+\bibitem{PC} L. Pistone, S. Chibbaro, M. D. Bustamante, Y. V. Lvov and M. Onorato.
+Universal route to thermalization in weakly-nonlinear one-dimensional chains.
+\emph{Mathematics in Engineering} \textbf{1} (2019), 672--698.
+\doi{10.3934/mine.2019.4.672}.
+\bibitem{POC} L. Pistone, M. Onorato and S. Chibbaro.
+Thermalization in the discrete nonlinear Klein--Gordon chain in the wave-turbulence framework.
+\emph{EPL} \textbf{121} (2018), 44003.
+\doi{10.1209/0295-5075/121/44003}.
+\bibitem{RD} M. Ramras and E. Donovan. The automorphism group of a Johnson graph.
+\emph{SIAM J. Discrete Math.} \textbf{25} (2011), 267--270. \doi{10.1137/090765596}.
+\bibitem{Speyer} D. E. Speyer. Answer to \emph{Tell me an algebraic integer that isn't an eigenvalue of the sum of two permutations}. \href{https://mathoverflow.net/questions/263885/tell-me-an-algebraic-integer-that-isnt-an-eigenvalue-of-the-sum-of-two-permutat/264035\#264035}{MathOverflow, answer 264035} (8 March 2017).
+\bibitem{W} L. C. Washington.
+\emph{Introduction to Cyclotomic Fields}, 2nd ed.
+Graduate Texts in Mathematics 83, Springer, 1997.
+\bibitem{Xie} W. Xie. On Gutkin's irreducibility conjecture. Zenodo preprint, v1, 22 November 2026. \doi{10.5281/zenodo.24432644}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,66 @@
+
+[check_kites.py]
+PASS 180-point permutation orbit, squared radius 11/9 after scaling
+
+[check_gutkin.py]
+PASS n=4, tan^2(delta)=5, J=162, exact divisor 3^4
+PASS n=5, tan^2(delta)=5/3, J=32, exact divisor 2^5
+
+[check_kg.py]
+N=  8  rational rank=  5  splits=  2  largest prime=17
+N=  9  rational rank=  4  splits=  2  largest prime=73
+N= 10  rational rank=  6  splits=  3  largest prime=31
+N= 12  rational rank=  6  splits=  3  largest prime=13
+N= 15  rational rank=  7  splits=  3  largest prime=61
+N= 16  rational rank=  9  splits=  5  largest prime=97
+N= 20  rational rank= 11  splits=  6  largest prime=61
+N= 24  rational rank= 12  splits=  7  largest prime=73
+N= 27  rational rank= 13  splits=  7  largest prime=109
+N= 32  rational rank= 17  splits= 10  largest prime=97
+N= 45  rational rank= 22  splits= 12  largest prime=271
+N= 60  rational rank= 30  splits= 18  largest prime=181
+N= 64  rational rank= 33  splits= 19  largest prime=193
+N= 75  rational rank= 37  splits= 21  largest prime=601
+N=105  rational rank= 52  splits= 33  largest prime=421
+N=120  rational rank= 60  splits= 37  largest prime=601
+N=125  rational rank= 63  splits= 39  largest prime=751
+N=128  rational rank= 65  splits= 42  largest prime=257
+N=144  rational rank= 72  splits= 47  largest prime=433
+N=192  rational rank= 96  splits= 64  largest prime=193
+N=240  rational rank=120  splits= 77  largest prime=1201
+N=251  rational rank=126  splits= 82  largest prime=503
+N=256  rational rank=129  splits= 79  largest prime=257
+N=512  rational rank=257  splits=164  largest prime=7681
+PASS 24 periods and the N=8 tuple
+
+[check_polytopes.py]
+PASS 210 vertices, dimension 35, all 44,100 Gram entries and the quadric
+
+[check_links.py]
+PASS chord parameters and exact multipliers 3, 2
+PASS radius construction M=1, 40 rows
+PASS radius construction M=8, 96 rows
+PASS radius construction M=32, 288 rows
+PASS radius construction M=128, 1056 rows
+PASS radius construction M=512, 4128 rows
+PASS at M=512, squared radius below 101/100 and adjustment to radius 3/2
+PASS strict exposing gaps for n=10, 14, 16
+
+[check_factors.py]
+PASS candidate counts [897791, 8501, 21] then zero by the real bound
+PASS reduced Gutkin polynomials irreducible for 4 through 1000
+PASS exact valuations of the full factor evaluation in that range
+
+[stress_checks.py]
+PASS order 17, shared factor degree 8 of 16 over F_2
+PASS radius-one kite in 24 coordinates with 2a=t, t^3+t=1
+PASS projected ranks and vanishing quadric 10 35 210
+PASS projected ranks and vanishing quadric 14 77 1001
+PASS projected ranks and vanishing quadric 16 104 1820
+PASS Gutkin 8001 pairs through index 128, certificates by prime {257: 7981, 263: 20}
+PASS Klein-Gordon periods 1 through 600, binary splits 85617
+
+[check_gutkin_1000.cpp]
+PASS Gutkin indices 2 through 1000, 498501 pairs certified modulo 2147483647
+
+PASS all 8 selected programs.
