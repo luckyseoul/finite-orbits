@@ -1,6 +1,8 @@
 # Finite orbits and the arithmetic of angles
 
-Nicholas Perry · 26 December 2026 · Unified research draft · Revision 2
+Nicholas Perry · [ORCID 0009-0006-4412-4445](https://orcid.org/0009-0006-4412-4445) · Independent researcher, Council Bluffs, Iowa
+
+27 December 2026 · Unified research draft · Revision 3 · Archive [doi:10.5281/zenodo.25676835](https://doi.org/10.5281/zenodo.25676835) (all versions)
 
 Start with [finite-orbits.pdf](finite-orbits.pdf). Its bookmarks follow the sections. The complete editable manuscript, both vector figures and the bibliography are in [finite-orbits.tex](finite-orbits.tex). This repository works offline without any of the four repositories.
 
@@ -14,6 +16,16 @@ Start with [finite-orbits.pdf](finite-orbits.pdf). Its bookmarks follow the sect
 | 12–17 | §4 | Theorem 4.1 classifies rational relations at unit mass. Corollary 4.8 imposes wave-number conservation | `check_kg.py` |
 | 18–20 | §5 | Theorem 5.1 gives homogeneous polytopes with irreducible transitive subgroups and a nonspherical centered ellipsoid | `check_polytopes.py`, `check_links.py` |
 | 21–23 | §6 and back matter | Finite certificates, scope, preparation note and references | `check_factors.py`, `stress_checks.py` |
+
+## Prior work
+
+The kite criterion extends Leader, Russell and Walters and Eberhard, and the radius-one host adapts Speyer's construction. The billiard classification is due to Gutkin conditionally and to [Wei Xie](https://doi.org/10.5281/zenodo.24432644), who proved it first; §3 gives a different direct proof and claims no priority. The lattice theorem answers a question of Christov, and the polytopes answer Question 2 of Berestovskiĭ and Nikonorov.
+
+## Revision 3
+
+- The PDF uses the house layout of the other notes, with the author's ORCID and affiliation on page 1.
+- A prior-work paragraph above the abstract credits the earlier authors.
+- The archive DOI appears on page 1 and in the new "Archive and code" paragraph on page 22. The mathematics is unchanged.
 
 ## Revision 2
 
@@ -48,11 +60,19 @@ For Python alone run `python3 verify.py`. This runs seven programs, covering 8,0
 
 ## Rebuild the PDF
 
-Use a current TeX Live installation with pdfLaTeX, Latin Modern, AMS packages, TikZ, microtype, geometry, booktabs, xcolor, fancyhdr, titlesec, enumitem, needspace, caption, hyperref and bookmark.
+Use a current TeX Live installation with pdfLaTeX, Latin Modern, AMS packages, TikZ, tcolorbox, microtype, geometry, booktabs, xcolor, fancyhdr, titlesec, enumitem, needspace, caption, hyperref and bookmark.
 
 ```sh
 pdflatex -interaction=nonstopmode -halt-on-error finite-orbits.tex
 pdflatex -interaction=nonstopmode -halt-on-error finite-orbits.tex
 ```
 
-The included PDF was built with `SOURCE_DATE_EPOCH=1798300800`. Output bytes can vary with TeX installations. Before rebuilding or editing, use `sha256sum -c SHA256SUMS` to verify the distributed files.
+The included PDF was built with `SOURCE_DATE_EPOCH=1798351200`. Output bytes can vary with TeX installations. Before rebuilding or editing, use `sha256sum -c SHA256SUMS` to verify the distributed files.
+
+## Cite
+
+Nicholas Perry, *Finite orbits and the arithmetic of angles*, research preprint, Zenodo, 2026. [doi:10.5281/zenodo.25676835](https://doi.org/10.5281/zenodo.25676835). This DOI covers all versions. Machine-readable metadata is in [CITATION.cff](CITATION.cff).
+
+## License
+
+The paper and figures are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), matching the Zenodo record.

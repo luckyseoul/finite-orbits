@@ -1,34 +1,52 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,geometry,booktabs}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,left=0.95in,right=0.95in,top=0.95in,bottom=0.9in,headsep=0.3in,footskip=0.45in,headheight=22pt]{geometry}
 \usepackage{xcolor,fancyhdr,titlesec,enumitem}
+\usepackage[most]{tcolorbox}
 \usepackage{needspace,caption,tikz}
-\usepackage{hyperref,bookmark}
-\captionsetup{font=small,labelfont={bf,color=ink},labelsep=period,skip=5pt}
+\definecolor{navy}{HTML}{103449}
+\definecolor{teal}{HTML}{006862}
+\definecolor{boxbg}{HTML}{EAF6F3}
+\definecolor{pale}{HTML}{B8CFD3}
+\definecolor{slate}{HTML}{496779}
+\definecolor{rust}{HTML}{994123}
+\colorlet{ink}{navy}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=teal,urlcolor=teal,
+pdftitle={Finite orbits and the arithmetic of angles},
+pdfauthor={Nicholas Perry},pdfsubject={Cyclic kites, Gutkin billiards, Klein-Gordon resonances and homogeneous polytopes}]{hyperref}
+\usepackage{bookmark}
+\captionsetup{font=small,labelfont={bf,color=navy},labelsep=period,skip=5pt}
 \newcommand{\Sym}{\mathfrak S}
 \newcommand{\ka}{\mathcal A}
-\geometry{left=1.05in,right=1.05in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=19pt,footskip=30pt}
-\definecolor{ink}{HTML}{123E50}
-\definecolor{rust}{HTML}{994123}
-\definecolor{slate}{HTML}{435E6C}
-\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
-pdftitle={Finite orbits and the arithmetic of angles},
-pdfauthor={Nicholas Perry},pdfsubject={Cyclic kites, Gutkin billiards, Klein-Gordon resonances and homogeneous polytopes}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em}
+\linespread{0.985}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\scshape\color{ink}Finite orbits and the arithmetic of angles}
-\fancyhead[R]{\small\color{slate}\nouppercase{\leftmark}}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{.35pt}
-\titleformat{\section}{\large\bfseries\color{ink}}{\thesection.}{.6em}{}
-\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection.}{.5em}{}
-\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{6pt}
-\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{4pt}
-\newtheoremstyle{paper}{7pt plus 1pt}{6pt plus 1pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\fancyhead[L]{\small\sffamily\textcolor{navy}{\textbf{Finite orbits}\quad The arithmetic of angles}}
+\fancyhead[R]{\small\sffamily\textcolor{slate}{Research draft\quad 27 December 2026}}
+\fancyfoot[L]{\small\sffamily\textcolor{slate}{Nicholas Perry}}
+\fancyfoot[R]{\small\sffamily\textcolor{navy}{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height 0.4pt\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrule}{}%
+\fancyfoot[L]{\small\sffamily\textcolor{slate}{Nicholas Perry}}\fancyfoot[R]{\small\sffamily\textcolor{navy}{\thepage}}}
+\titleformat{\section}{\color{navy}\sffamily\Large\bfseries}{\thesection.}{0.4em}{}
+\titleformat{\subsection}{\color{navy}\sffamily\large\bfseries}{\thesubsection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{1.1em plus 3pt minus 2pt}{0.5em}
+\titlespacing*{\subsection}{0pt}{0.9em plus 2pt minus 1pt}{0.35em}
+\newcommand{\lab}[1]{\textcolor{teal}{\textbf{#1}}\enspace}
+\newtheoremstyle{paper}{0pt}{0pt}{\normalfont}{}{\color{teal}\bfseries}{.}{.5em}{}
 \theoremstyle{paper}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
+\tcbset{thmstyle/.style={enhanced,breakable,colback=boxbg,colframe=boxbg,boxrule=0pt,arc=0pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,before skip=0.7em,after skip=0.7em}}
+\tcolorboxenvironment{theorem}{thmstyle}
+\tcolorboxenvironment{lemma}{thmstyle}
+\tcolorboxenvironment{corollary}{thmstyle}
+\tcolorboxenvironment{proposition}{thmstyle}
 \theoremstyle{definition}
 \newtheorem{example}[theorem]{Example}
 \numberwithin{equation}{section}
@@ -42,33 +60,30 @@ pdfauthor={Nicholas Perry},pdfsubject={Cyclic kites, Gutkin billiards, Klein-Gor
 \newcommand{\N}{\operatorname{N}}
 \newcommand{\arx}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:#1}}}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
-\setlength{\parindent}{1.15em}
-\setlength{\parskip}{1pt}
 \setlist{leftmargin=1.9em,itemsep=3pt,parsep=0pt,topsep=4pt}
-\setlength{\emergencystretch}{1em}
+\setlength{\emergencystretch}{1.3em}
 \widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
-\titleformat{\subsubsection}[runin]{\normalfont\bfseries\color{ink}}{}{0pt}{}[.]
+\titleformat{\subsubsection}[runin]{\normalfont\bfseries\color{navy}}{}{0pt}{}[.]
 \titlespacing*{\subsubsection}{0pt}{9pt}{.55em}
+\renewcommand{\paragraph}[1]{\par\vspace{0.3em}\lab{#1}}
 \setcounter{secnumdepth}{2}
 \setcounter{tocdepth}{2}
 \raggedbottom
 \begin{document}
 \thispagestyle{plain}
 
-\begin{center}
-{\LARGE\bfseries\color{ink}Finite orbits and the arithmetic of angles\par}
-\vspace{5pt}
-{\large\color{slate}Cyclic kites, Gutkin billiards, Klein--Gordon resonances\\[2pt]
-and homogeneous polytopes\par}
-\vspace{10pt}
-{\large Nicholas Perry\par}
-\vspace{3pt}
-{\small Independent researcher, Council Bluffs, Iowa, USA\\
-\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006-4412-4445}\quad$\cdot$\quad Research preprint\quad$\cdot$\quad 26 December 2026}
-\end{center}
-\begin{abstract}
-We characterize the cyclic kites that embed in a finite transitive set. If a host exists, every radius above the kite's circumradius is possible. For algebraic parameters with all conjugates in $(-1,1)$, equality of radii selects exactly the angles of interior modes of a periodic Klein--Gordon chain. We determine all rational relations among its distinct frequencies at unit mass. We recover the unique harmonic of an acute Gutkin angle by a direct proof. The corresponding kite requires a larger radius. We also construct homogeneous polytopes with no four coplanar vertices. Their vertices lie on a nonspherical centered ellipsoid although every vertex-transitive subgroup acts irreducibly.
-\end{abstract}
+{\raggedright\color{navy}\sffamily\bfseries\fontsize{24}{28}\selectfont Finite orbits and the arithmetic of angles\par}
+\vspace{0.3em}
+{\raggedright\color{slate}\sffamily\large Cyclic kites, Gutkin billiards, Klein--Gordon resonances and homogeneous polytopes\par}
+\vspace{0.6em}
+Nicholas Perry\qquad\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006-4412-4445}\hfill Independent researcher, Council Bluffs, Iowa\par
+{\small\color{slate}Archive \href{https://doi.org/10.5281/zenodo.25676835}{doi:10.5281/zenodo.25676835} (all versions)\quad$\cdot$\quad Code \href{https://github.com/luckyseoul/finite-orbits}{github.com/luckyseoul/finite-orbits}\par}
+\vspace{0.4em}
+
+\lab{Prior work.}This paper completes and connects earlier work. The kite criterion extends Leader, Russell and Walters~\cite{LRW} and Eberhard~\cite{E}, and the radius-one host adapts Speyer's construction~\cite{Speyer}. The billiard classification is due to Gutkin~\cite{G} conditionally and to Xie~\cite{Xie}, who proved it first; Section~\ref{sec:gutkin} gives a different direct proof and claims no priority. The lattice theorem answers a question of Christov~\cite{Christov}, and the polytopes answer Question~2 of Berestovski\u{\i} and Nikonorov~\cite{BN}.
+
+\lab{Abstract.}We characterize the cyclic kites that embed in a finite transitive set. If a host exists, every radius above the kite's circumradius is possible. For algebraic parameters with all conjugates in $(-1,1)$, equality of radii selects exactly the angles of interior modes of a periodic Klein--Gordon chain. We determine all rational relations among its distinct frequencies at unit mass. We recover the unique harmonic of an acute Gutkin angle by a direct proof. The corresponding kite requires a larger radius. We also construct homogeneous polytopes with no four coplanar vertices. Their vertices lie on a nonspherical centered ellipsoid although every vertex-transitive subgroup acts irreducibly.
+
 \section{One chord, two arithmetic tests}\label{sec:intro}
 \markboth{Introduction}{}
 On the unit circle fix a diameter $RL$ and reflect a point $U$ across that diameter to obtain $D$. In coordinates, with $-1<a<1$, write
@@ -870,6 +885,8 @@ Here $\gcd(LM,W)=1$ and $1\le u,v\le U<W$, so the first residue determines $u$ e
 Multiplying gives $a^N s>(LM)^d F(1)\ge(LM)^d$. All three tests apply to $G$ with $(a,d,s,u)$ replaced by $(b,D-d,t,v)$.
 
 The program \texttt{check\_factors.py} enumerates the $897{,}791$ tuples $(N,a,d,s)$ with the stated range, degree and divisor conditions. Of these, $8{,}501$ satisfy $uv=U$ using the first residues. Just $21$ pass both tests modulo $M$, and none satisfies both strict size bounds. This certifies irreducibility throughout the stated finite range by Gauss's lemma.
+
+\paragraph{Archive and code.}\doi{10.5281/zenodo.25676835} archives the paper, its source and all verification programs, and always resolves to the latest version. The same files are kept in the repository \href{https://github.com/luckyseoul/finite-orbits}{luckyseoul/finite-orbits} on GitHub. Every finite check above is reproduced by the script \texttt{verify.py} with the option \texttt{--full}.
 
 \paragraph{Research and preparation.}
 This paper combines four research drafts. OpenAI ChatGPT and Codex agents contributed to the mathematical ideas, proofs, literature searches, writing, figures and verification code. Separate AI reviews tested the arguments. The paper has not undergone independent human peer review.

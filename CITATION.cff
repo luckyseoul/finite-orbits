@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Finite orbits and the arithmetic of angles"
+type: article
+authors:
+  - family-names: Perry
+    given-names: Nicholas
+    orcid: "https://orcid.org/0009-0006-4412-4445"
+    affiliation: "Independent researcher, Council Bluffs, Iowa"
+doi: 10.5281/zenodo.25676835
+url: "https://doi.org/10.5281/zenodo.25676835"
+repository-code: "https://github.com/luckyseoul/finite-orbits"
+license: CC-BY-4.0
+date-released: 2026-12-27
+keywords:
+  - cyclic kites
+  - transitive point sets
+  - Gutkin billiards
+  - Klein-Gordon lattice
+  - homogeneous polytopes
