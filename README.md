@@ -19,7 +19,7 @@ determines the marked angle and the two ordered vertices. The construction works
 - **Gutkin billiards.** For a Gutkin input, the recovered angle has a unique harmonic. Multiplication by the vertex difference preserves its exact chord denominator.
 - **Klein–Gordon chains.** The same integrality test detects membership in the integer span of lattice-weighted edges. Part (iii) classifies every rational relation among those edges.
 
-Corollary 6.4 recovers the unordered pair by a relative trace without knowing a period. The original $X$ supplies orientation and angle. Page 26 shows why the trace alone loses information. The fifth billiard harmonic and a period-five mode have the same averaged square on an edge. Only the periodic kite admits a radius-one host.
+Corollary 6.4 recovers the unordered pair by a relative trace without knowing a period. The original $X$ supplies orientation and angle. Page 27 shows why the trace alone loses information. The fifth billiard harmonic and a period-five mode have the same averaged square on an edge. Only the periodic kite admits a radius-one host.
 
 The four component theorems have independent proofs. Section 6 proves a joint result using all four. The argument uses Galois conjugation and field traces. The [adjacency-gap paper](https://github.com/luckyseoul/galois-spectral-gaps/blob/cac63efd18594ff3d518e1472505035caa60254b/galois-spectral-gaps.pdf) motivates testing a difference under every embedding. Its separation theorem has different hypotheses.
 
@@ -31,9 +31,9 @@ The four component theorems have independent proofs. Section 6 proves a joint re
 | 4–9 | §2 | Theorem 2.1 classifies cyclic kites. Proposition 2.5 gives every admissible radius | `check_kites.py`, `check_links.py` |
 | 9–13 | §3 | Theorem 3.1 gives harmonic uniqueness. Proposition 3.4 proves independence within a single billiard orbit | `check_gutkin.py`, `check_gutkin_1000.cpp` |
 | 13–19 | §4 | Theorem 4.1 classifies rational relations at unit mass. Corollary 4.8 imposes wave-number conservation | `check_kg.py` |
-| 19–22 | §5 | Theorem 5.1 gives irreducible transitive actions and a nonspherical centered ellipsoid. Cyclotomic projections exhibit periodic kites | `check_polytopes.py`, `check_galois.py` |
-| 22–27 | §6 | Field construction, trace recovery, denominators and a worked example with 210 vertices | `check_galois.py` |
-| 28–30 | §7 and back matter | Finite certificates, scope, preparation note and references | `check_factors.py`, `stress_checks.py` |
+| 19–22 | §5 | Theorem 5.1 gives irreducible transitive actions and a nonspherical centered ellipsoid. Page 20 gives both spanning proofs. Cyclotomic projections exhibit periodic kites | `check_polytopes.py`, `check_galois.py` |
+| 23–28 | §6 | Field construction, trace recovery, denominators and a worked example with 210 vertices | `check_galois.py` |
+| 29–31 | §7 and back matter | Finite certificates, scope, preparation note and references | `check_factors.py`, `stress_checks.py` |
 
 ## Prior work
 

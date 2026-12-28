@@ -819,7 +819,13 @@ give
 \end{equation}
 The successive differences $g(t+1)-g(t)=t-9/(n-2)$ increase strictly. Since $g(4)-g(0)=6-36/(n-2)>0$, the unique maximum occurs at $4$. Hence all $v_S$ are distinct and exposed by their own inner products. They have the same positive squared norm $g(4)$ and average zero, since $\sum_S c_S$ is a constant vector in the image of $M^{\mathsf T}$.
 
-We exhibit a basis among these vertices. Relabel $\Omega$ as $\{\alpha,\beta,\gamma\}\sqcup\mathbf F_p$. For \emph{any} triple $J_0\subset\mathbf F_p$, take the four-sets
+\paragraph{Elementary spanning proof.}To see that they span $W$, suppose $w\in W$ is perpendicular to every $v_S$. Then $\sum_{\{i,j\}\subset S}w_{ij}=0$ for each $S$. Comparing two four-sets with a common triple $T$ gives
+\[
+ \sum_{k\in T}(w_{ik}-w_{jk})=0\qquad(i,j\notin T).
+\]
+For fixed $i\ne j$, exchanging one member of $T$ shows that $w_{ik}-w_{jk}$ is constant over all $k\ne i,j$. The triple sum makes this constant zero. Thus all entries of $w$ are equal and the row sums force $w=0$. Since the barycenter is zero, the affine hull is $W$.
+
+\paragraph{Cyclotomic proof and an explicit basis.}We exhibit a basis among these vertices. Relabel $\Omega$ as $\{\alpha,\beta,\gamma\}\sqcup\mathbf F_p$. For \emph{any} triple $J_0\subset\mathbf F_p$, take the four-sets
 \[
  \{\alpha,\beta,\gamma,i\},\qquad
  \{\alpha,\beta,i,j\},\qquad
@@ -835,7 +841,7 @@ It remains to determine $x_i=w_{\alpha i}=-w_{\beta i}$. The third list gives $\
 \]
 The $\lambda_k$ for $k\ne0$ form one Galois orbit, allowing repetitions. None vanishes, since the polynomial $\sum_{d\in J_0}X^d$ with representatives $0,\ldots,p-1$ cannot be a multiple of $\Phi_p=1+\cdots+X^{p-1}$. Also $\lambda_0=3$. Fourier inversion gives $x=0$, and the fixed triangle now has zero row sums and hence zero entries. This proves the basis assertion. Since the barycenter is zero, the affine hull is $W$.
 
-Permutations of $\Omega$ commute with projection in the induced action on $E$, so the group $\Sym_n$ acts transitively on the vertices. Conversely, any isometry preserving $P_n$ fixes zero and therefore preserves \eqref{gram}. The value $g(3)$ distinguishes intersection size three. Indeed,
+\paragraph{The symmetry group.}Permutations of $\Omega$ commute with projection in the induced action on $E$, so the group $\Sym_n$ acts transitively on the vertices. Conversely, any isometry preserving $P_n$ fixes zero and therefore preserves \eqref{gram}. The value $g(3)$ distinguishes intersection size three. Indeed,
 \[
  g(3)-g(2)=2-\frac9{n-2},\quad
  g(3)-g(1)=3-\frac{18}{n-2},\quad
