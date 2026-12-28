@@ -4,24 +4,23 @@ Nicholas Perry · [ORCID 0009-0006-4412-4445](https://orcid.org/0009-0006-4412-4
 
 27 December 2026 · Unified research draft · Revision 4 · Archive [doi:10.5281/zenodo.25676835](https://doi.org/10.5281/zenodo.25676835) (all versions)
 
-Start with [finite-orbits.pdf](finite-orbits.pdf). Its bookmarks follow the sections. The complete editable manuscript, both vector figures and the bibliography are in [finite-orbits.tex](finite-orbits.tex). This repository works offline without any of the four repositories.
+[Read the paper](finite-orbits.pdf) · [LaTeX source, figures and bibliography](finite-orbits.tex) · [Exact checks](verification.txt)
 
-## The unifying result
+## Recovering an angle and an ordered edge
 
-**Theorem 1.2, page 3.** Label each polytope vertex $S$ by a conjugate algebraic integer $\beta_S$. In the fixed model, a single exact number
+A marked chord of a cyclic kite gives a weight $\sqrt{3-2a}$. An oriented edge of a homogeneous polytope gives a difference of conjugate algebraic integers $\beta_S-\beta_T$. **Theorem 1.2 (page 3)** shows how to recover both factors from their product in a fixed model.
 
-$$ X=\sqrt{3-2a}\,(\beta_S-\beta_T) $$
+$$X=\sqrt{3-2a}\,(\beta_S-\beta_T)$$
 
-determines the marked angle and the two ordered vertices. The construction works for any chosen finite set of parameters whose conjugates all lie in $(-1,1)$, together with the interior modes of every lattice period. The field may depend on the chosen finite set.
+Galois averaging with the weight held fixed recovers the vector $\sqrt{3-2a}\,(v_S-v_T)$. The polytope's irreducible action makes the averaging formula work. Its geometry ensures that only one ordered edge has the recovered direction. Dividing by the known length of that edge gives the weight, hence the angle.
 
-- **Polytopes.** The trace inner product recovers the original geometry up to scale. The alternating group still acts after adjoining the frequencies. Averaging its action recovers the weighted edge vector.
-- **Cyclic kites.** Within this domain, a radius-one transitive host exists exactly when $X$ is a difference of conjugate algebraic integers.
-- **Gutkin billiards.** For a Gutkin input, the recovered angle has a unique harmonic. Multiplication by the vertex difference preserves its exact chord denominator.
-- **Klein–Gordon chains.** The same integrality test detects membership in the integer span of lattice-weighted edges. Part (iii) classifies every rational relation among those edges.
+The arithmetic of this same $X$ answers two questions at once. The kite has a radius-one transitive host exactly when $X$ is an integer combination of edges weighted by periodic Klein–Gordon frequencies. For a Gutkin angle the edge preserves the chord's denominator, and the angle determines a unique billiard harmonic. Applying the averaging formula to a sum of edges transfers the frequency relations to each coordinate of the polytope.
 
-Corollary 6.4 recovers the unordered pair by a relative trace without knowing a period. The original $X$ supplies orientation and angle. Page 27 shows why the trace alone loses information. The fifth billiard harmonic and a period-five mode have the same averaged square on an edge. Only the periodic kite admits a radius-one host.
+The model can be chosen for any prescribed finite list of parameters whose conjugates lie in $(-1,1)$. That choice works for the interior modes of every period. Corollary 6.4 recovers the pair without a list of candidate periods.
 
-The four component theorems have independent proofs. Section 6 proves a joint result using all four. The argument uses Galois conjugation and field traces. The [adjacency-gap paper](https://github.com/luckyseoul/galois-spectral-gaps/blob/cac63efd18594ff3d518e1472505035caa60254b/galois-spectral-gaps.pdf) motivates testing a difference under every embedding. Its separation theorem has different hypotheses.
+**Why the original number matters (page 27).** On the same edge, a period-five lattice mode and the fifth Gutkin harmonic have identical normalized traces of their squares. The trace finds the unordered pair in both cases. Returning to $X$ distinguishes the angles. Only the lattice mode gives a radius-one host.
+
+The [adjacency-gap paper](https://github.com/luckyseoul/galois-spectral-gaps/blob/cac63efd18594ff3d518e1472505035caa60254b/galois-spectral-gaps.pdf) motivates testing a difference under every embedding. Here the reconstruction uses field traces and the action on edges. The paper and all checks are self-contained in this repository.
 
 ## Reading guide
 
@@ -46,7 +45,7 @@ The unified theorem, the cyclotomic basis and projection, the independence resul
 ## Revision 3
 
 - The PDF uses the house layout of the other notes, with the author's ORCID and affiliation on page 1.
-- A prior-work paragraph above the abstract credits the earlier authors.
+- Revision 3 added a prior-work paragraph crediting the earlier authors.
 - Revision 3 added the archive DOI to the title page and the archive paragraph without changing the mathematics.
 
 ## Revision 2
@@ -57,7 +56,7 @@ The unified theorem, the cyclotomic basis and projection, the independence resul
 
 ## Companion repositories
 
-The original commits identify the sources used to assemble the four proofs. The revised commits link to each standalone paper and its expanded checks. The section numbers below refer to this manuscript.
+The original commits document the sources of the reconstruction theorem. The revised commits link to the companion papers and their expanded checks. The section numbers below refer to this manuscript.
 
 | Section | Paper and repository | Original | Revised |
 |---|---|---|---|

@@ -74,23 +74,23 @@ pdfauthor={Nicholas Perry},pdfsubject={Cyclic kites, Gutkin billiards, Klein-Gor
 
 {\raggedright\color{navy}\sffamily\bfseries\fontsize{24}{28}\selectfont Finite orbits and the arithmetic of angles\par}
 \vspace{0.3em}
-{\raggedright\color{slate}\sffamily\large Galois actions on kites, billiard angles, lattice frequencies and polytopes\par}
+{\raggedright\color{slate}\sffamily\large Recovering an angle and an ordered edge by Galois conjugation\par}
 \vspace{0.6em}
 Nicholas Perry\qquad\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006-4412-4445}\hfill Independent researcher, Council Bluffs, Iowa\par
 {\small\color{slate}Archive \href{https://doi.org/10.5281/zenodo.25676835}{doi:10.5281/zenodo.25676835} (all versions)\quad$\cdot$\quad Code \href{https://github.com/luckyseoul/finite-orbits}{github.com/luckyseoul/finite-orbits}\par}
 \vspace{0.4em}
 
-\lab{Prior work.}This paper completes and connects earlier work. The kite criterion extends Leader, Russell and Walters~\cite{LRW} and Eberhard~\cite{E}, and the radius-one host adapts Speyer's construction~\cite{Speyer}. The billiard classification is due to Gutkin~\cite{G} conditionally and to Xie~\cite{Xie}, who gave an earlier proof. Section~\ref{sec:gutkin} gives a different direct proof and claims no priority. The lattice theorem answers a question of Christov~\cite{Christov}, and the polytopes answer Question~2 of Berestovski\u{\i} and Nikonorov~\cite{BN}.
+{\small\lab{Abstract.}We use Galois averaging to recover an angle and an ordered edge from $X=\sqrt{3-2a}\,(\beta_S-\beta_T)$. For each finite list of parameters $a$ with all conjugates in $(-1,1)$ we construct a model that also covers the interior modes of every period. The conjugate algebraic integers $\beta_S$ realize a homogeneous polytope in the trace metric. Every vertex-transitive subgroup acts irreducibly, yet the vertices lie on a nonspherical centered ellipsoid, answering Question~2 of Berestovski\u{\i} and Nikonorov in the negative. Irreducibility lets us recover the weighted edge vector. Its direction identifies the endpoints and its length then determines the cyclic kite. We classify the kites admitting finite transitive hosts. Within the model, a radius-one host exists exactly when $X$ is a difference of conjugate algebraic integers. For Gutkin angles we determine the exact denominator of $X$ and prove harmonic uniqueness directly without assuming irreducibility of the reduced polynomials. We classify all rational relations among periodic Klein--Gordon frequencies at unit mass and use the same averaging to classify relations among the corresponding weighted edges.\par}
 
-{\small\lab{Abstract.}We answer Question~2 of Berestovski\u{\i} and Nikonorov in the negative. We construct homogeneous polytopes whose vertices lie on a nonspherical centered ellipsoid although every vertex-transitive subgroup acts irreducibly. We give a direct proof that each acute Gutkin angle has a unique harmonic, without assuming irreducibility of the reduced polynomials. We classify cyclic kites admitting finite transitive hosts and determine all rational relations among periodic Klein--Gordon frequencies at unit mass. To connect these results, we realize the polytope vertices as conjugates of an algebraic integer in the trace metric. For any finite list of parameters with all conjugates in $(-1,1)$, together with all interior periodic modes, a vertex difference weighted by the chord frequency determines the angle and both vertices. It is a difference of conjugate algebraic integers exactly when the kite admits a radius-one host. We determine its exact denominator for Gutkin angles and use Galois averaging to classify relations among lattice-weighted edges.\par}
+\lab{Prior work.}The kite criterion extends work of Leader, Russell and Walters~\cite{LRW} and Eberhard~\cite{E}. At radius one we adapt Speyer's construction~\cite{Speyer}. Gutkin~\cite{G} gave a conditional billiard classification. Xie~\cite{Xie} proved the classification via irreducibility. Our direct proof in \S\ref{sec:gutkin} makes no priority claim. The lattice theorem answers a question of Christov~\cite{Christov}. The polytope question is from~\cite{BN}.
 
-\section{One chord, two arithmetic tests}\label{sec:intro}
+\section{From a marked chord to a weighted edge}\label{sec:intro}
 \markboth{Introduction}{}
-On the unit circle fix a diameter $RL$ and reflect a point $U$ across that diameter to obtain $D$. In coordinates, with $-1<a<1$, write
+The two factors of $X$ describe a marked chord and an oriented edge. We begin with the chord. On the unit circle consider the cyclic kite
 \[
  K_a=\{R,L,U,D\},\qquad R,L=(\pm1,0),\qquad U,D=(a,\pm\sqrt{1-a^2}).
 \]
-Interchanging $R$ and $L$ replaces $a$ by $-a$. We mark $R$ to specify the chord. The half-angle $\delta=\tfrac12\arccos a$ and the chord $RU$ determine the number
+Here $-1<a<1$. Interchanging $R$ and $L$ replaces $a$ by $-a$. Mark $R$ and put $\delta=\tfrac12\arccos a$. The chord $RU$ determines the weight
 \begin{equation}\label{eq:chord}
  f(a)=\sqrt{1+\|R-U\|^2}=\sqrt{3-2a}=\sqrt{1+4\sin^2\delta}.
 \end{equation}
@@ -121,7 +121,7 @@ A \emph{host} is a finite Euclidean set containing a congruent copy of $K_a$ and
 \captionsetup{hypcap=false}\captionof{figure}{The highlighted chord determines $f(a)$. At left the kite lies in a regular hexagon. At right the kite comes from the fourth billiard harmonic. Every finite transitive host of this second kite has radius strictly greater than one.}\label{fig:two}
 \end{center}
 \newpage
-\subsection{The arithmetic of the radius}
+\subsection{What the weight determines}
 Let $\ka$ be the set of algebraic numbers all of whose conjugates, including the number itself, belong to the real interval $(-1,1)$. A \emph{Gutkin angle} here is an acute angle $\delta$ satisfying $\tan(n\delta)=n\tan\delta$ for an integer $n>1$. We use the frequencies of the periodic unit-mass Klein--Gordon chain with unit coupling, as defined in \eqref{eq:omega} below.
 \Needspace{6\baselineskip}
 \begin{theorem}\label{th:joint}
@@ -150,7 +150,7 @@ Conversely take $c\ne0$. For each prime $p\mid A$, Lemma~\ref{lem:local} gives a
 \end{proof}
 
 \subsection{Recovering an angle and two vertices from one number}
-The chord test extends to a polytope with no four coplanar vertices. We represent each vertex by a real algebraic integer and read the geometry from its images. For a totally real Galois extension $L/\Q$ write
+Can the weight $f(a)$ still be identified after multiplication by an unknown difference of vertex labels? We choose the labels so their conjugates retain the geometry of the vertices. For a totally real Galois extension $L/\Q$ write
 \[
   \iota_L(b)=(\sigma b)_{\sigma\in\Gal(L/\Q)}.
 \]
@@ -158,7 +158,7 @@ The Euclidean inner product of the images of $b,b'$ is $\operatorname{Tr}_{L/\Q}
 
 Fix $n=p+3$ for a prime $p\ge7$. Section~\ref{sec:poly} constructs a homogeneous polytope $P_n$ of dimension $n(n-3)/2$ with vertices $v_S$ indexed by four-sets $S\subset\{1,\ldots,n\}$. Its vertices lie on a nonspherical centered ellipsoid although every transitive subgroup acts irreducibly. Let $\mathcal P=\{\cos(2\pi k/N):0<k<N/2,\ N\ge3\}$ with integer indices, and let $\omega$ range over the distinct positive lattice frequencies of \emph{all} periods, including $1$ and $\sqrt5$.
 
-\begin{theorem}[Weighted differences of conjugates]\label{th:weighted}
+\begin{theorem}[Galois reconstruction from a weighted difference]\label{th:weighted}
 For every such $n$ and every finite set $D\subset\ka$ there is a totally real finite Galois extension $L/\Q$ and a family of $\binom n4$ distinct conjugate algebraic integers $\beta_S$ in $L$ with the following properties.
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item The vectors $\iota_L(\beta_S)$ form a copy of the vertex set of $P_n$ up to similarity. Write $d_{ST}=\beta_S-\beta_T$ for $S\ne T$. For $a\in D\cup\mathcal P$, the single value
@@ -189,8 +189,8 @@ The group in \textup{(ii)} consists of finite integer combinations. The construc
 
 For example, take both angles of Figure~\ref{fig:two} and $n=10$. With the same 210 conjugates, $2d_{ST}$ is integral whereas $\sqrt{13/3}\,d_{ST}$ has least positive integral multiplier three for \emph{every} ordered edge. The second scalar identifies the fourth harmonic. Section~\ref{sec:worked} gives an explicit degree-ten polynomial for this example.
 
-\subsection{What conjugation preserves}\label{sec:principle}
-In the adjacency-gap problem \cite{Perry}, under a separation hypothesis the conjugates of a gap detect intersections of translated pairs of squares. We keep the principle of testing a relation in every embedding. The outlier hypotheses need not hold. The tests use a real inequality, a valuation, a sign or a trace. Sections~\ref{sec:kite}--\ref{sec:poly} establish the four inputs independently. Section~\ref{sec:transfer} combines them in a single reconstruction problem.
+\subsection{How the reconstruction works}\label{sec:principle}
+In \S\ref{sec:transfer} we hold the weight fixed and move the vertices by conjugation. Averaging recovers $f(a)(v_S-v_T)$. Its direction singles out $(S,T)$. Dividing its length by $\|v_S-v_T\|$ gives the weight. On a sum, this same operation turns a scalar relation into a vector relation among frequencies.
 
 \begin{lemma}[Transport of relations]\label{lem:transport}
 Let $K/k$ be finite Galois in characteristic zero. For $b=(b_1,\ldots,b_r)\in K^r$ write $C(b)_{\sigma j}=\sigma b_j$ for $\sigma\in\Gal(K/k)$. Then
@@ -203,12 +203,12 @@ More generally, a consistent affine linear system over a field has a solution ov
 Write the $b_j$ in a $k$-basis of $K$. The matrix $C(b)$ is the product of the matrix of embeddings of that basis and the coordinate matrix. The first factor is invertible by separability, as is seen on a power basis by the Vandermonde determinant. Row reduction of the second proves the claim. The same elimination proves the affine assertion.
 \end{proof}
 
-The base field is part of the test. Over $\Q$ a real image can obstruct a kite relation (\S\ref{sec:perm}) and one $p$-adic image can isolate a billiard term (\S\ref{sec:gutkin}). Over a cyclotomic field the rows are sign changes (\S\ref{sec:kg}). For the polytope we fix all the angle coefficients in a proposed equality and move only the roots defining the vertices. The resulting matrix has an explicit left inverse on the vertex space. This last step is the reason a scalar equality in Theorem~\ref{th:weighted} carries vector information.
+In the adjacency-gap problem \cite{Perry}, conjugating a difference detects intersections of translated pairs of squares under a separation hypothesis. Here we vary the base field instead. A real embedding tests the kite relation in \S\ref{sec:perm}. A $p$-adic embedding isolates the denominator of a Gutkin weight in \S\ref{sec:gutkin}. Over a cyclotomic field the rows of $C$ record sign changes of lattice frequencies in \S\ref{sec:kg}. Fixing the weights leaves enough automorphisms to act irreducibly on the vertex space of \S\ref{sec:poly}. This gives the left inverse in Lemma~\ref{lem:recover}.
 
 \Needspace{10\baselineskip}
 \section{Transitive embeddings of cyclic kites}\label{sec:kite}
 \markboth{Cyclic kites}{}
-A finite Euclidean set is \emph{transitive} if its isometry group acts transitively on its points. A set is \emph{subtransitive} if it embeds isometrically into such a set in some finite dimension. We use the normalized kite $K_a$ of \S\ref{sec:intro}.
+A finite Euclidean set is \emph{transitive} if its isometry group acts transitively on its points. A set is \emph{subtransitive} if it embeds isometrically into such a set in some finite dimension. For Theorem~\ref{th:weighted}\textup{(ii)} we need to know when $K_a$ has a host of radius one.
 Every nondegenerate cyclic kite is similar to one of these. The symmetry axis is the perpendicular bisector of the chord $UD$ and passes through the circle center, so $RL$ is a diameter.
 
 \Needspace{6\baselineskip}
@@ -383,7 +383,7 @@ Choose $M$ large enough that the resulting radius is below $R_0$. After clearing
 \Needspace{10\baselineskip}
 \section{Gutkin angles and a single Fourier harmonic}\label{sec:gutkin}
 \markboth{Constant-angle billiards}{}
-The two kites in Figure~\ref{fig:two} correspond to different angle conditions. We now prove the assertion in Theorem~\ref{th:joint} concerning billiard harmonics. Consider a smooth strictly convex planar billiard table with positive curvature. Suppose that every ray leaving the boundary at an angle $\delta$ to the positive tangent hits the boundary at the same angle to the next tangent. Reversing the direction exchanges $\delta$ and $\pi-\delta$. We exclude the right angle, where curves of constant width occur.
+For the second kite in Figure~\ref{fig:two}, recovering $a$ from $X$ also identifies a billiard harmonic. We prove its uniqueness and locate the conjugate that controls the denominator in \eqref{eq:den}. Consider a smooth strictly convex planar billiard table with positive curvature. Suppose that every ray leaving the boundary at an angle $\delta$ to the positive tangent hits the boundary at the same angle to the next tangent. Reversing the direction exchanges $\delta$ and $\pi-\delta$. We exclude the right angle, where curves of constant width occur.
 
 \Needspace{6\baselineskip}
 \begin{theorem}\label{th:shape}
@@ -552,7 +552,7 @@ This conclusion concerns one conjugacy orbit and requires no irreducibility of t
 \Needspace{10\baselineskip}
 \section{Rational relations in the periodic Klein--Gordon chain}\label{sec:kg}
 \markboth{Lattice frequencies}{}
-We now turn to the parameters in Theorem~\ref{th:joint}\textup{(iv)}. Here the angle is a rational multiple of $\pi$ and the chord in \eqref{eq:chord} gives a linear mode frequency. The periodic equation $\ddot q_j=q_{j-1}-3q_j+q_{j+1}$, with $j$ taken modulo $N$, is the linearization at zero of the discrete Klein--Gordon chain with unit on-site and nearest-neighbour coefficients. Its Fourier modes have positive frequencies
+For the parameters in Theorem~\ref{th:joint}\textup{(iv)}, $f(a)$ is a mode frequency. Its rational relations govern each coordinate of the weighted edge sums in Theorem~\ref{th:weighted}\textup{(iii)}. The periodic equation $\ddot q_j=q_{j-1}-3q_j+q_{j+1}$, with $j$ taken modulo $N$, is the linearization at zero of the discrete Klein--Gordon chain with unit on-site and nearest-neighbour coefficients. Its Fourier modes have positive frequencies
 \begin{equation}\label{eq:omega}
  \omega_k=\sqrt{1+4\sin^2(\pi k/N)}
           =\sqrt{3-2\cos(2\pi k/N)},\qquad k\in\Z/N\Z.
@@ -785,7 +785,7 @@ Both restrictions in this test matter. Replacing integer coefficients by rationa
 \Needspace{18\baselineskip}
 \section{Transitive polytopes and centered quadrics}\label{sec:poly}
 \markboth{Homogeneous polytopes}{}
-The preceding constructions allowed the choice of a transitive host. We now prescribe a family of orbits in which all kites are excluded by convexity. A full-dimensional Euclidean polytope is \emph{homogeneous} if its isometry group acts transitively on its vertices. Their barycenter is fixed by every isometry and is the center of the circumsphere. The polytope is \emph{almost perfect} if the only quadric through its vertices symmetric about this center is the circumsphere.
+To recover the weight from $X$, we need an orbit in which an edge direction identifies its endpoints. The same geometry excludes all kites from the vertex set. A full-dimensional Euclidean polytope is \emph{homogeneous} if its isometry group acts transitively on its vertices. Their barycenter is fixed by every isometry and is the center of the circumsphere. The polytope is \emph{almost perfect} if the only quadric through its vertices symmetric about this center is the circumsphere.
 
 Berestovski\u{\i} and Nikonorov \cite[Proposition~5]{BN} show that a reducible vertex-transitive subgroup obstructs almost perfection. Indeed, the squared length of the projection onto a proper nonzero invariant subspace is constant on the vertices, so one can vary the defining form of the sphere. Their Question~2 asks whether this is the only obstruction in dimensions at least three. We give an infinite family of counterexamples.
 
@@ -802,7 +802,7 @@ The matrix $MM^{\mathsf T}=(n-2)I+J$, with $J$ the all-ones matrix, is invertibl
 \begin{theorem}\label{th:poly}
 The polytope $P_n$ is full-dimensional in $W$ and homogeneous, with $\binom n4$ vertices. Every pair of vertices spans an exposed edge, so no four distinct vertices are coplanar. Every vertex-transitive subgroup of its isometry group acts irreducibly on $W$, yet $P_n$ fails to be almost perfect.
 \end{theorem}
-We first establish the geometry needed to distinguish the directions of the edges. We then realize this very configuration in a number field in \S\ref{sec:transfer}. There, the orbit of each scalar difference recovers the edge vector by Galois averaging.
+Two properties enter Theorem~\ref{th:weighted}. Irreducibility makes the averaging operator in Lemma~\ref{lem:recover} scalar on $W$. The absence of four coplanar vertices then rules out two disjoint edges with the same direction.
 
 For $p=7$ the dimension is $35$, so the space of quadratic forms has dimension $630$. Evaluation at $210$ vertices must have a nonzero kernel. Section~\ref{sec:quadric} gives one explicit form in the kernel for every member of the family.
 
@@ -1059,7 +1059,13 @@ Since $\Q(\sqrt5)$ ramifies at $5$, it is not contained in $L$. The two images o
 \[
                 Y_1=Y_2=\tfrac72 d_{ST}^2.
 \]
-The trace identifies the same unordered pair in both cases. Yet the period-five weight gives an integral difference and a radius-one host, while the fifth billiard harmonic gives a nonintegral difference with least multiplier two. The original number retains this distinction.
+The trace identifies the same unordered pair in both cases. To see how the rest of Theorem~\ref{th:weighted} distinguishes the two inputs, suppose we are given one of $X_1,X_2$ without its label or endpoints. Corollary~\ref{cor:read} identifies the edge and orients it using the sign of $X/d_{ST}$. The remaining information is in $(X/d_{ST})^2$.
+
+If this ratio of squares is $(7-\sqrt5)/2$, the weight is the $k=1$ mode of the period-five Klein--Gordon chain. Thus $X$ belongs to the group in Theorem~\ref{th:weighted}\textup{(ii)}, and the associated kite has a radius-one host. Part~\textup{(iii)} also determines what any rational expansion of $X$ in lattice-weighted edges must preserve. At this frequency the sum of the edge vectors with their coefficients must be exactly $v_S-v_T$.
+
+If the ratio is $7/2$, the parameter is $-1/4$. Section~3.4 identifies harmonic five and Theorem~\ref{th:shape} excludes every other harmonic. The leading coefficient of $F_5$ is two. By \eqref{eq:den} and Lemma~\ref{lem:unit}, $2X$ is integral and $X$ is not. No integer combination of lattice-weighted edges can give this $X$, and every transitive host of the kite has radius greater than one.
+
+In both cases the same Galois orbit of vertices lets us identify the edge. The original scalar then distinguishes two angles whose normalized traces of squares coincide. Here nonintegrality singles out harmonic five because we specified two choices.
 
 \clearpage
 \subsection{One field, three angles and 210 vertices}\label{sec:worked}
@@ -1178,7 +1184,7 @@ The program \texttt{check\_factors.py} enumerates the $897{,}791$ tuples $(N,a,d
 \paragraph{Archive and code.}The archive DOI \doi{10.5281/zenodo.25676835} covers all deposited versions. This revision and its checks are maintained at \href{https://github.com/luckyseoul/finite-orbits}{luckyseoul/finite-orbits}. Run \texttt{python3 verify.py --full} to reproduce the finite checks.
 
 \paragraph{Research and preparation.}
-This paper combines four research drafts. OpenAI ChatGPT and Codex agents contributed to the mathematical ideas, proofs, literature searches, writing, figures and verification code. Separate AI reviews tested the arguments. The paper has not undergone independent human peer review.
+The reconstruction theorem builds on four earlier drafts by the author. OpenAI ChatGPT and Codex agents contributed to the mathematical ideas, proofs, literature searches, writing, figures and verification code. Separate AI reviews tested the arguments. The paper has not undergone independent human peer review.
 
 \clearpage\markboth{References}{}\pdfbookmark[1]{References}{refs}\begingroup\small\setlength{\parskip}{0pt}\raggedright
 \begin{thebibliography}{99}\setlength{\itemsep}{1.8pt}
